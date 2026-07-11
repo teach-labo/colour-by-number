@@ -433,6 +433,7 @@
   }
 
   @media print{
+    html, body{ width:210mm; height:297mm; }
     body{ background:#fff; }
     .sidebar, .no-print{ display:none !important; }
     .app{ display:block; padding:0; }
@@ -446,13 +447,17 @@
       padding: 6mm 8mm;
       border-radius:0;
       overflow:hidden;
+      page-break-after: avoid;
+      page-break-inside: avoid;
     }
     .worksheet::before{ inset:8px; }
   }
   @page{
-    size: A4;
+    size: A4 portrait;
     margin: 10mm;
   }
+  /* JS fallback: forces sidebar hidden even if @media print misbehaves on some browsers */
+  body.is-printing .sidebar{ display:none !important; }
 </style>
 </head>
 <body>
@@ -860,9 +865,13 @@
   $('printBtn').addEventListener('click', () => {
     const vocab = firstWord($('trace1').value) || 'worksheet';
     document.title = `${vocab}-${todayStr()}`;
+    document.body.classList.add('is-printing');
     window.print();
   });
-  window.addEventListener('afterprint', () => { document.title = originalDocTitle; });
+  window.addEventListener('afterprint', () => {
+    document.title = originalDocTitle;
+    document.body.classList.remove('is-printing');
+  });
 </script>
 </body>
 </html>
