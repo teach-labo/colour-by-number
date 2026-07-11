@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xưởng Worksheet — Tô màu & Tập viết</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lexend:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFBF2;
+    --chalkboard:#2F4A3C;
+    --chalkboard-light:#3C5C4B;
+    --ink:#2B3A34;
+    --crayon-red:#E8503A;
+    --crayon-yellow:#F2B705;
+    --crayon-blue:#3A7CA5;
+    --crayon-mint:#6FBF9B;
+    --line-dash:#B9AE8F;
+    --paper-edge:#D8CBA0;
+    --panel-bg:#F4EFDF;
+    --shadow: 0 10px 30px rgba(47,74,60,0.15);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Nunito',sans-serif;
+    background: var(--chalkboard);
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(255,255,255,0.03) 0, transparent 40%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 42px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 42px);
+    color: var(--ink);
+    min-height:100vh;
+  }
+  .app{
+    display:grid;
+    grid-template-columns: 380px 1fr;
+    gap: 28px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px;
+    align-items:start;
+  }
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{
+    background: var(--panel-bg);
+    border-radius: 18px;
+    padding: 22px 20px 26px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 24px;
+    border: 2px solid rgba(47,74,60,0.08);
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom: 4px;
+  }
+  .brand-chalk{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size: 1.5rem;
+    color: var(--chalkboard);
+  }
+  .brand-sub{
+    font-size:0.78rem;
+    color:#6b7264;
+    margin: 0 0 18px;
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .field-group{ margin-bottom: 20px; }
+  .field-group label{
+    display:block;
+    font-weight:800;
+    font-size:0.82rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color: var(--chalkboard);
+    margin-bottom:7px;
+  }
+  .field-group .hint{
+    font-size:0.74rem;
+    color:#8a8e7c;
+    font-weight:600;
+    margin-top:4px;
+  }
+  input[type="text"], textarea{
+    width:100%;
+    padding:10px 12px;
+    border-radius:10px;
+    border:2px solid #D9CFA9;
+    background:#fff;
+    font-family:'Nunito',sans-serif;
+    font-size:0.95rem;
+    font-weight:600;
+    color:var(--ink);
+    outline:none;
+    transition: border-color .15s ease;
+  }
+  input[type="text"]:focus, textarea:focus{
+    border-color: var(--crayon-blue);
+  }
+  .upload-box{
+    border:2.5px dashed #C9BC8C;
+    border-radius:14px;
+    padding:16px;
+    text-align:center;
+    background:#FBF7EA;
+    cursor:pointer;
+    position:relative;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .upload-box:hover{ background:#F5EFDA; border-color: var(--crayon-blue); }
+  .upload-box:focus, .upload-box.drag-over{ background:#F5EFDA; border-color: var(--crayon-blue); outline:none; }
+  .upload-box input[type="file"]{
+    position:absolute; inset:0; opacity:0; cursor:pointer;
+  }
+  .upload-box .icon{ font-size:1.6rem; display:block; margin-bottom:4px; }
+  .upload-box .txt{ font-size:0.82rem; font-weight:700; color:#6b7264; }
+
+  .mode-toggle{ display:flex; gap:8px; flex-wrap:wrap; }
+  .mode-option{ flex:1; min-width: 100px; cursor:pointer; }
+  .mode-option input{ position:absolute; opacity:0; width:0; height:0; }
+  .mode-card{
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px;
+    padding: 12px 8px;
+    border-radius: 12px;
+    border: 2.5px solid #D9CFA9;
+    background:#fff;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .mode-emoji{ font-size:1.3rem; }
+  .mode-text{ font-size:0.76rem; font-weight:700; color:#6b7264; line-height:1.3; }
+  .mode-text small{ font-weight:600; color:#9a9482; }
+  .mode-option input:checked + .mode-card{
+    border-color: var(--crayon-blue);
+    background:#eaf3f8;
+  }
+  .mode-option input:focus-visible + .mode-card{ outline:2px solid var(--crayon-blue); outline-offset:2px; }
+  .upload-thumb{
+    margin-top:10px; display:flex; align-items:center; gap:8px;
+    font-size:0.78rem; font-weight:700; color: var(--chalkboard);
+  }
+  .upload-thumb img{ width:38px; height:38px; object-fit:cover; border-radius:8px; border:2px solid #D9CFA9; }
+
+  /* crayon color rows */
+  .crayon-row{
+    display:flex; align-items:center; gap:8px;
+    background:#fff;
+    border:2px solid #E5DAB2;
+    border-radius:12px;
+    padding:8px 10px;
+    margin-bottom:8px;
+  }
+  .crayon-row .num-badge{
+    width:26px;height:26px;border-radius:50%;
+    background: var(--chalkboard); color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800; font-size:0.8rem; flex-shrink:0;
+  }
+  .crayon-row input[type="color"]{
+    width:32px;height:32px;border:none;border-radius:8px;padding:0;cursor:pointer;flex-shrink:0;
+    background:none;
+  }
+  .crayon-row input[type="text"]{
+    flex:1; padding:7px 9px; font-size:0.88rem;
+  }
+  .crayon-row .del-btn{
+    background:none;border:none;color:#C9553F;font-size:1.1rem;cursor:pointer;
+    width:26px; flex-shrink:0; line-height:1;
+    font-weight:800;
+  }
+  .add-color-btn{
+    width:100%;
+    padding:9px;
+    border-radius:10px;
+    border:2px dashed var(--crayon-blue);
+    background:#eaf3f8;
+    color:var(--crayon-blue);
+    font-weight:800;
+    font-size:0.85rem;
+    cursor:pointer;
+    margin-top:4px;
+  }
+  .add-color-btn:hover{ background:#dcecf4; }
+
+  .btn-primary{
+    width:100%;
+    padding:13px;
+    border-radius:12px;
+    border:none;
+    background: var(--crayon-red);
+    color:#fff;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+    cursor:pointer;
+    box-shadow: 0 6px 0 #b83d2a;
+    margin-top: 6px;
+    transition: transform .05s ease;
+  }
+  .btn-primary:active{ transform: translateY(4px); box-shadow: 0 2px 0 #b83d2a; }
+
+  hr.divider{
+    border:none; border-top:2px dashed #D9CFA9; margin: 20px 0;
+  }
+
+  /* ---------- WORKSHEET PREVIEW ---------- */
+  .stage{ display:flex; justify-content:center; }
+  .worksheet{
+    background: var(--paper);
+    width: 820px;
+    max-width:100%;
+    min-height: 1130px;
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    position:relative;
+    padding: 34px 40px 44px;
+  }
+  .worksheet::before{
+    content:"";
+    position:absolute; inset:14px;
+    border: 2.5px dashed var(--paper-edge);
+    border-radius:2px;
+    pointer-events:none;
+  }
+  .ws-header{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    margin-bottom: 4px;
+  }
+  .ws-logo{
+    font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.1rem;
+    color: var(--chalkboard); display:flex; align-items:center; gap:6px;
+  }
+  .ws-logo .dot{ color: var(--crayon-red); }
+  .ws-name-line{
+    font-weight:700; font-size:0.8rem; color:var(--ink);
+    display:flex; align-items:center; gap:6px;
+  }
+  .ws-name-line .blank{
+    border-bottom:2px solid var(--ink); width:150px; display:inline-block; height:13px;
+  }
+  .ws-title{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:1.4rem;
+    text-align:center;
+    color: var(--chalkboard);
+    margin: 2px 0 6px;
+  }
+  .ws-instructions{
+    text-align:center;
+    font-weight:700;
+    font-size:0.74rem;
+    color:#5a5f4f;
+    margin-bottom: 10px;
+    padding: 0 20px;
+  }
+
+  /* tracing section */
+  .trace-section{ margin-bottom: 10px; }
+  .trace-row{ margin-bottom: 4px; }
+  .trace-label{
+    font-size:0.6rem; font-weight:800; color:#9a9482; text-transform:uppercase;
+    letter-spacing:0.06em; margin-bottom:2px;
+  }
+  .trace-line{
+    font-family:'Lexend', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow:hidden;
+    border-bottom: 1.5px dashed var(--line-dash);
+    padding-bottom: 2px;
+    color: var(--ink);
+  }
+  .trace-line.blank-line{
+    color:transparent;
+  }
+
+  /* picture + legend layout */
+  .picture-section{
+    display:flex;
+    gap: 18px;
+    align-items:flex-start;
+  }
+  .picture-frame{
+    flex: 3.2;
+    display:flex; align-items:center; justify-content:center;
+    background:#fff;
+    border: 2px solid #ECE4C8;
+    border-radius: 14px;
+    min-height: 760px;
+    padding: 12px;
+    position:relative;
+    overflow:hidden;
+  }
+  .number-layer{
+    position:absolute;
+    inset:12px;
+    cursor: copy;
+  }
+  .number-marker{
+    position:absolute;
+    width:34px; height:34px;
+    border-radius:50%;
+    background:#fff;
+    border:2.5px solid var(--chalkboard);
+    color:var(--chalkboard);
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:1.1rem;
+    display:flex; align-items:center; justify-content:center;
+    transform: translate(-50%,-50%);
+    cursor: grab;
+    user-select:none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  }
+  .number-marker:active{ cursor:grabbing; }
+  .picture-hint{
+    position:absolute; bottom:6px; left:0; right:0;
+    text-align:center; font-size:0.72rem; font-weight:700;
+    color:#C7BE9F; pointer-events:none;
+  }
+  .picture-frame img{
+    max-width:100%;
+    max-height: 850px;
+    object-fit:contain;
+    border-radius:6px;
+  }
+  .picture-placeholder{
+    text-align:center;
+    color:#B9B29A;
+    font-weight:700;
+    font-size:0.95rem;
+    padding: 40px;
+  }
+  .legend{
+    flex: 0.75;
+    display:flex;
+    flex-direction:column;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-family:'Baloo 2',sans-serif;
+    font-size:0.82rem;
+    font-weight:600;
+    color: var(--ink);
+  }
+  .legend-item .crayon{
+    width: 12px;
+    height: 18px;
+    border-radius: 3px 3px 1px 1px;
+    position:relative;
+    flex-shrink:0;
+    box-shadow: inset -2px 0 3px rgba(0,0,0,0.15);
+  }
+  .legend-item .crayon::after{
+    content:"";
+    position:absolute;
+    top:-6px; left:1px;
+    width:0; height:0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 6px solid var(--tip, #999);
+  }
+  .legend-item .num{
+    font-weight:800;
+    width: 15px;
+  }
+  .ws-footer{
+    text-align:center;
+    margin-top: 12px;
+    font-size:0.68rem;
+    font-weight:700;
+    color:#B9B29A;
+    letter-spacing:0.04em;
+  }
+
+  @media (max-width: 980px){
+    .app{ grid-template-columns: 1fr; }
+    .sidebar{ position:static; }
+  }
+  @media (max-width: 700px){
+    .picture-section{ flex-direction:column; }
+    .worksheet{ padding: 24px 18px 30px; }
+  }
+
+  @media print{
+    body{ background:#fff; }
+    .sidebar, .no-print{ display:none !important; }
+    .app{ display:block; padding:0; }
+    .stage{ display:block; }
+    .worksheet{
+      box-shadow:none;
+      width:100%;
+      min-height:0;
+      margin:0;
+      border-radius:0;
+    }
+    @page{ margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== SIDEBAR CONTROLS ===================== -->
+  <aside class="sidebar no-print">
+    <div class="brand">
+      <span class="brand-chalk">Xưởng Worksheet</span>
+    </div>
+    <p class="brand-sub">Tạo phiếu tô màu &amp; tập viết chỉ trong 1 phút ✏️</p>
+
+    <div class="field-group">
+      <label for="wsTitle">Tiêu đề phiếu</label>
+      <input type="text" id="wsTitle" value="A Colourful Picture">
+    </div>
+
+    <div class="field-group">
+      <label for="wsInstruction">Câu hướng dẫn</label>
+      <textarea id="wsInstruction" rows="2">Read the colour words and colour each part with the correct number.</textarea>
+    </div>
+
+    <div class="field-group">
+      <label>Loại ảnh tô màu</label>
+      <div class="mode-toggle">
+        <label class="mode-option">
+          <input type="radio" name="imgMode" value="blank" id="modeBlank" checked>
+          <span class="mode-card">
+            <span class="mode-emoji">✏️</span>
+            <span class="mode-text">Ảnh <b>chưa</b> có số<br><small>app cho bấm để đánh số</small></span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="imgMode" value="preset" id="modePreset">
+          <span class="mode-card">
+            <span class="mode-emoji">🔢</span>
+            <span class="mode-text">Ảnh <b>đã</b> có sẵn số<br><small>chỉ hiển thị, không đánh thêm</small></span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="imgMode" value="full" id="modeFull">
+          <span class="mode-card">
+            <span class="mode-emoji">🎨</span>
+            <span class="mode-text">Ảnh <b>đã</b> có sẵn<br>số &amp; màu<br><small>ẩn luôn bảng chú thích</small></span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Tải hình tô màu lên</label>
+      <div class="upload-box" id="uploadBox" tabindex="0">
+        <span class="icon">🖼️</span>
+        <span class="txt">Bấm để chọn ảnh, kéo thả, hoặc dán (Ctrl+V)</span>
+        <input type="file" id="imgUpload" accept="image/*">
+      </div>
+      <div class="upload-thumb" id="uploadThumb" style="display:none;"></div>
+      <div class="hint" id="numberHint">Sau khi có ảnh: bấm vào vị trí trên ảnh để đánh số 1, 2, 3... theo thứ tự. Bấm lại vào số để xoá. Kéo số để chỉnh vị trí.</div>
+      <button class="add-color-btn" id="clearNumbersBtn" type="button" style="margin-top:8px; border-color:#C9553F; background:#fbeae7; color:#C9553F;">🗑 Xoá hết số trên ảnh</button>
+    </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="field-group">
+      <label>Từ / cụm từ tập viết</label>
+      <input type="text" id="trace1" value="apple  apple  apple">
+      <div class="hint">Dòng đầu là chữ mẫu in đậm, học sinh nhìn theo và tự viết lại trên 3 dòng kẻ chấm bên dưới.</div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="field-group" id="colorFieldGroup">
+      <label>Bảng số ↔ màu (tô theo số)</label>
+      <div id="colorList"></div>
+      <button class="add-color-btn" id="addColorBtn" type="button">+ Thêm màu</button>
+    </div>
+
+    <button class="btn-primary" id="printBtn" type="button">🖨️ In / Lưu PDF</button>
+  </aside>
+
+  <!-- ===================== WORKSHEET PREVIEW ===================== -->
+  <main class="stage">
+    <div class="worksheet" id="worksheet">
+      <div class="ws-header">
+        <div class="ws-name-line">Date: <span class="blank"></span></div>
+        <div class="ws-name-line">Name: <span class="blank"></span></div>
+      </div>
+
+      <h1 class="ws-title" id="outTitle">A Colourful Picture</h1>
+      <p class="ws-instructions" id="outInstruction">Read the colour words and colour each part with the correct number.</p>
+
+      <div class="trace-section">
+        <div class="trace-row">
+          <div class="trace-label">Copy the word</div>
+          <div class="trace-line" id="outTrace1">apple  apple  apple</div>
+          <div class="trace-line blank-line">&nbsp;</div>
+          <div class="trace-line blank-line">&nbsp;</div>
+          <div class="trace-line blank-line">&nbsp;</div>
+        </div>
+      </div>
+
+      <div class="picture-section">
+        <div class="picture-frame" id="pictureFrame">
+          <div class="picture-placeholder" id="picturePlaceholder">Ảnh tô màu của bạn<br>sẽ hiện ở đây</div>
+          <div class="number-layer" id="numberLayer" style="display:none;"></div>
+        </div>
+        <div class="legend" id="legendOut"></div>
+      </div>
+
+      <div class="ws-footer">worksheetbuilder — made for curious little hands</div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- Title & instruction live binding ----------
+  $('wsTitle').addEventListener('input', e => $('outTitle').textContent = e.target.value || ' ');
+  $('wsInstruction').addEventListener('input', e => $('outInstruction').textContent = e.target.value || ' ');
+
+  // ---------- Image mode: blank (click to number) vs preset (already numbered) ----------
+  let imgMode = 'blank';
+
+  function applyImgMode(){
+    const numberLayer = $('numberLayer');
+    const hint = $('numberHint');
+    const clearBtn = $('clearNumbersBtn');
+    const colorFieldGroup = $('colorFieldGroup');
+    const legendOut = $('legendOut');
+
+    const showLegend = (imgMode !== 'full');
+    colorFieldGroup.style.display = showLegend ? 'block' : 'none';
+    legendOut.style.display = showLegend ? 'flex' : 'none';
+
+    if(imgMode === 'preset' || imgMode === 'full'){
+      numberLayer.style.pointerEvents = 'none';
+      clearBtn.style.display = 'none';
+      markers = [];
+      renderMarkers();
+      hint.textContent = imgMode === 'full'
+        ? 'Ảnh này đã có sẵn số và màu — app chỉ hiển thị, bảng chú thích màu được ẩn đi vì không cần dùng.'
+        : 'Ảnh này đã có số sẵn — app chỉ hiển thị, không thêm số nữa. Bạn chỉ cần khớp bảng màu bên dưới với số có trong ảnh.';
+    } else {
+      numberLayer.style.pointerEvents = 'auto';
+      hint.textContent = 'Sau khi có ảnh: bấm vào vị trí trên ảnh để đánh số 1, 2, 3... theo thứ tự. Bấm lại vào số để xoá. Kéo số để chỉnh vị trí.';
+      clearBtn.style.display = 'block';
+    }
+  }
+
+  document.querySelectorAll('input[name="imgMode"]').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+      imgMode = e.target.value;
+      applyImgMode();
+    });
+  });
+
+  // ---------- Image upload (file picker, drag-drop, paste) ----------
+  let markers = []; // {xPct, yPct}
+
+  function renderMarkers(){
+    const layer = $('numberLayer');
+    layer.innerHTML = '';
+    markers.forEach((m, i) => {
+      const el = document.createElement('div');
+      el.className = 'number-marker';
+      el.style.left = m.xPct + '%';
+      el.style.top = m.yPct + '%';
+      el.textContent = i + 1;
+      el.dataset.idx = i;
+      layer.appendChild(el);
+    });
+  }
+
+  function loadImageFile(file){
+    if(!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const frame = $('pictureFrame');
+      let img = frame.querySelector('img.ws-picture');
+      if(!img){
+        img = document.createElement('img');
+        img.className = 'ws-picture';
+        img.alt = 'worksheet picture';
+        frame.insertBefore(img, $('numberLayer'));
+      }
+      img.src = ev.target.result;
+      $('picturePlaceholder').style.display = 'none';
+      $('numberLayer').style.display = 'block';
+      markers = [];
+      renderMarkers();
+
+      const thumb = $('uploadThumb');
+      thumb.style.display = 'flex';
+      thumb.innerHTML = `<img src="${ev.target.result}"><span>${file.name || 'pasted-image'}</span>`;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  $('imgUpload').addEventListener('change', (e) => {
+    loadImageFile(e.target.files[0]);
+  });
+
+  const uploadBox = $('uploadBox');
+
+  // Drag & drop image file
+  ['dragenter','dragover'].forEach(evt => {
+    uploadBox.addEventListener(evt, (e) => {
+      e.preventDefault(); e.stopPropagation();
+      uploadBox.classList.add('drag-over');
+    });
+  });
+  ['dragleave','drop'].forEach(evt => {
+    uploadBox.addEventListener(evt, (e) => {
+      e.preventDefault(); e.stopPropagation();
+      uploadBox.classList.remove('drag-over');
+    });
+  });
+  uploadBox.addEventListener('drop', (e) => {
+    const file = e.dataTransfer.files && e.dataTransfer.files[0];
+    if(file) loadImageFile(file);
+  });
+
+  // Paste (Ctrl+V) — works when the upload box is focused, or anywhere on the page
+  function handlePasteEvent(e){
+    const items = (e.clipboardData || window.clipboardData).items;
+    if(!items) return;
+    for(const item of items){
+      if(item.type.startsWith('image/')){
+        const file = item.getAsFile();
+        loadImageFile(file);
+        e.preventDefault();
+        break;
+      }
+    }
+  }
+  uploadBox.addEventListener('paste', handlePasteEvent);
+  document.addEventListener('paste', handlePasteEvent);
+  uploadBox.addEventListener('click', () => uploadBox.focus());
+
+  // ---------- Click-to-number, drag-to-move, click-to-delete ----------
+  const numberLayer = $('numberLayer');
+  let dragIdx = null, dragMoved = false, dragStart = {x:0,y:0};
+
+  numberLayer.addEventListener('pointerdown', (e) => {
+    const marker = e.target.closest('.number-marker');
+    dragMoved = false;
+    dragStart = {x:e.clientX, y:e.clientY};
+    if(marker){
+      dragIdx = +marker.dataset.idx;
+      e.stopPropagation();
+    } else {
+      dragIdx = null;
+    }
+  });
+
+  numberLayer.addEventListener('pointermove', (e) => {
+    if(dragIdx === null) return;
+    if(Math.abs(e.clientX - dragStart.x) > 3 || Math.abs(e.clientY - dragStart.y) > 3){
+      dragMoved = true;
+    }
+    if(!dragMoved) return;
+    const rect = numberLayer.getBoundingClientRect();
+    let xPct = ((e.clientX - rect.left) / rect.width) * 100;
+    let yPct = ((e.clientY - rect.top) / rect.height) * 100;
+    xPct = Math.max(0, Math.min(100, xPct));
+    yPct = Math.max(0, Math.min(100, yPct));
+    markers[dragIdx].xPct = xPct;
+    markers[dragIdx].yPct = yPct;
+    renderMarkers();
+  });
+
+  numberLayer.addEventListener('pointerup', (e) => {
+    const rect = numberLayer.getBoundingClientRect();
+    if(dragIdx !== null){
+      if(!dragMoved){
+        // click on existing marker without dragging -> delete it
+        markers.splice(dragIdx, 1);
+        renderMarkers();
+      }
+      dragIdx = null;
+      dragMoved = false;
+      return;
+    }
+    // click on empty space -> add a new numbered marker
+    let xPct = ((e.clientX - rect.left) / rect.width) * 100;
+    let yPct = ((e.clientY - rect.top) / rect.height) * 100;
+    xPct = Math.max(0, Math.min(100, xPct));
+    yPct = Math.max(0, Math.min(100, yPct));
+    markers.push({xPct, yPct});
+    renderMarkers();
+  });
+
+  $('clearNumbersBtn').addEventListener('click', () => {
+    markers = [];
+    renderMarkers();
+  });
+
+  // ---------- Tracing lines ----------
+  function bindTrace(inputId, outId){
+    const inp = $(inputId), out = $(outId);
+    inp.addEventListener('input', () => {
+      out.textContent = inp.value || ' ';
+    });
+  }
+  bindTrace('trace1','outTrace1');
+
+  // ---------- Colour legend ----------
+  const defaultColors = [
+    {name:'green',  hex:'#4CAF50'},
+    {name:'pink',   hex:'#F48FB1'},
+    {name:'blue',   hex:'#3A7CA5'},
+    {name:'orange', hex:'#F2994A'},
+    {name:'black',  hex:'#2B2B2B'},
+    {name:'yellow', hex:'#F2C94C'},
+    {name:'brown',  hex:'#8B5E3C'},
+    {name:'red',    hex:'#E8503A'},
+    {name:'purple', hex:'#9B59B6'},
+    {name:'white',  hex:'#F5F5F0'}
+  ];
+
+  let colors = [...defaultColors];
+
+  function renderColorControls(){
+    const list = $('colorList');
+    list.innerHTML = '';
+    colors.forEach((c, i) => {
+      const row = document.createElement('div');
+      row.className = 'crayon-row';
+      row.innerHTML = `
+        <div class="num-badge">${i+1}</div>
+        <input type="color" value="${c.hex}" data-idx="${i}" class="color-picker">
+        <input type="text" value="${c.name}" data-idx="${i}" class="color-name" placeholder="colour name">
+        <button class="del-btn" data-idx="${i}" title="Xoá">✕</button>
+      `;
+      list.appendChild(row);
+    });
+
+    list.querySelectorAll('.color-picker').forEach(el => {
+      el.addEventListener('input', (e) => {
+        colors[+e.target.dataset.idx].hex = e.target.value;
+        renderLegendOutput();
+      });
+    });
+    list.querySelectorAll('.color-name').forEach(el => {
+      el.addEventListener('input', (e) => {
+        colors[+e.target.dataset.idx].name = e.target.value;
+        renderLegendOutput();
+      });
+    });
+    list.querySelectorAll('.del-btn').forEach(el => {
+      el.addEventListener('click', (e) => {
+        colors.splice(+e.target.dataset.idx, 1);
+        renderColorControls();
+        renderLegendOutput();
+      });
+    });
+  }
+
+  function renderLegendOutput(){
+    const out = $('legendOut');
+    out.innerHTML = '';
+    colors.forEach((c, i) => {
+      const item = document.createElement('div');
+      item.className = 'legend-item';
+      item.innerHTML = `
+        <span class="num">${i+1}.</span>
+        <span class="crayon" style="background:${c.hex}; --tip:${c.hex};"></span>
+        <span>${c.name || '—'}</span>
+      `;
+      out.appendChild(item);
+    });
+  }
+
+  $('addColorBtn').addEventListener('click', () => {
+    colors.push({name:'', hex:'#999999'});
+    renderColorControls();
+    renderLegendOutput();
+  });
+
+  renderColorControls();
+  renderLegendOutput();
+
+  // ---------- Print ----------
+  // ---------- Print (filename = vocab word + date) ----------
+  const originalDocTitle = document.title;
+
+  function todayStr(){
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2,'0');
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  }
+
+  function firstWord(str){
+    const w = (str || '').trim().split(/\s+/)[0] || 'worksheet';
+    return w.replace(/[^a-zA-Z0-9À-ỹ]/g, '');
+  }
+
+  $('printBtn').addEventListener('click', () => {
+    const vocab = firstWord($('trace1').value) || 'worksheet';
+    document.title = `${vocab}-${todayStr()}`;
+    window.print();
+  });
+  window.addEventListener('afterprint', () => { document.title = originalDocTitle; });
+</script>
+</body>
+</html>
