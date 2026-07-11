@@ -46,53 +46,75 @@
   .sidebar{
     background: var(--panel-bg);
     border-radius: 18px;
-    padding: 22px 20px 26px;
+    padding: 20px 18px 22px;
     box-shadow: var(--shadow);
     position: sticky;
     top: 24px;
-    border: 2px solid rgba(47,74,60,0.08);
+    border: 1px solid rgba(47,74,60,0.08);
   }
   .brand{
     display:flex; align-items:center; gap:10px;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
   .brand-chalk{
     font-family:'Baloo 2', sans-serif;
     font-weight:800;
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     color: var(--chalkboard);
   }
   .brand-sub{
-    font-size:0.78rem;
-    color:#6b7264;
-    margin: 0 0 18px;
+    font-size:0.76rem;
+    color:#8a8e7c;
+    margin: 0 0 16px;
     font-weight:600;
-    letter-spacing:0.02em;
+    letter-spacing:0.01em;
   }
-  .field-group{ margin-bottom: 20px; }
+
+  /* panels group related controls into calm, separated cards */
+  .panel{
+    background:#fff;
+    border-radius: 14px;
+    padding: 14px 14px 16px;
+    margin-bottom: 14px;
+    border: 1px solid #EAE2C4;
+  }
+  .panel-title{
+    font-family:'Baloo 2',sans-serif;
+    font-size:0.9rem;
+    font-weight:700;
+    color: var(--chalkboard);
+    margin: 0 0 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #F0EBD8;
+    display:flex; align-items:center; gap:7px;
+  }
+
+  .field-group{ margin-bottom: 14px; }
+  .field-group.last{ margin-bottom: 0; }
   .field-group label{
     display:block;
-    font-weight:800;
-    font-size:0.82rem;
+    font-weight:700;
+    font-size:0.72rem;
     text-transform:uppercase;
-    letter-spacing:0.04em;
-    color: var(--chalkboard);
-    margin-bottom:7px;
+    letter-spacing:0.03em;
+    color:#7a7d6c;
+    margin-bottom:6px;
   }
   .field-group .hint{
-    font-size:0.74rem;
-    color:#8a8e7c;
+    font-size:0.72rem;
+    color:#9a9482;
     font-weight:600;
-    margin-top:4px;
+    margin-top:6px;
+    line-height:1.4;
   }
   input[type="text"], textarea{
     width:100%;
-    padding:10px 12px;
-    border-radius:10px;
-    border:2px solid #D9CFA9;
-    background:#fff;
+    padding:9px 11px;
+    border-radius:9px;
+    border:1.5px solid #E2D9B8;
+    background:#FCFAF2;
     font-family:'Nunito',sans-serif;
-    font-size:0.95rem;
+    font-size:0.9rem;
     font-weight:600;
     color:var(--ink);
     outline:none;
@@ -100,11 +122,12 @@
   }
   input[type="text"]:focus, textarea:focus{
     border-color: var(--crayon-blue);
+    background:#fff;
   }
   .upload-box{
-    border:2.5px dashed #C9BC8C;
-    border-radius:14px;
-    padding:16px;
+    border:1.5px dashed #C9BC8C;
+    border-radius:12px;
+    padding:14px;
     text-align:center;
     background:#FBF7EA;
     cursor:pointer;
@@ -116,74 +139,85 @@
   .upload-box input[type="file"]{
     position:absolute; inset:0; opacity:0; cursor:pointer;
   }
-  .upload-box .icon{ font-size:1.6rem; display:block; margin-bottom:4px; }
-  .upload-box .txt{ font-size:0.82rem; font-weight:700; color:#6b7264; }
+  .upload-box .icon{ font-size:1.4rem; display:block; margin-bottom:4px; }
+  .upload-box .txt{ font-size:0.78rem; font-weight:700; color:#8a8e7c; }
 
-  .mode-toggle{ display:flex; gap:8px; flex-wrap:wrap; }
-  .mode-option{ flex:1; min-width: 100px; cursor:pointer; }
+  .mode-toggle{ display:flex; gap:6px; }
+  .mode-option{ flex:1; cursor:pointer; }
   .mode-option input{ position:absolute; opacity:0; width:0; height:0; }
   .mode-card{
-    display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px;
-    padding: 12px 8px;
-    border-radius: 12px;
-    border: 2.5px solid #D9CFA9;
-    background:#fff;
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:3px;
+    padding: 10px 4px;
+    border-radius: 10px;
+    border: 1.5px solid #E2D9B8;
+    background:#FCFAF2;
     transition: border-color .15s ease, background .15s ease;
   }
-  .mode-emoji{ font-size:1.3rem; }
-  .mode-text{ font-size:0.76rem; font-weight:700; color:#6b7264; line-height:1.3; }
-  .mode-text small{ font-weight:600; color:#9a9482; }
+  .mode-emoji{ font-size:1.1rem; }
+  .mode-text{ font-size:0.68rem; font-weight:700; color:#7a7d6c; line-height:1.25; }
+  .mode-text small{ font-weight:600; color:#a8a38c; display:block; margin-top:1px; }
   .mode-option input:checked + .mode-card{
     border-color: var(--crayon-blue);
     background:#eaf3f8;
   }
+  .mode-option input:checked + .mode-card .mode-text{ color:var(--chalkboard); }
   .mode-option input:focus-visible + .mode-card{ outline:2px solid var(--crayon-blue); outline-offset:2px; }
   .upload-thumb{
     margin-top:10px; display:flex; align-items:center; gap:8px;
-    font-size:0.78rem; font-weight:700; color: var(--chalkboard);
+    font-size:0.76rem; font-weight:700; color: var(--chalkboard);
   }
-  .upload-thumb img{ width:38px; height:38px; object-fit:cover; border-radius:8px; border:2px solid #D9CFA9; }
+  .upload-thumb img{ width:34px; height:34px; object-fit:cover; border-radius:7px; border:1.5px solid #E2D9B8; }
 
   /* crayon color rows */
   .crayon-row{
     display:flex; align-items:center; gap:8px;
-    background:#fff;
-    border:2px solid #E5DAB2;
-    border-radius:12px;
-    padding:8px 10px;
-    margin-bottom:8px;
+    background:#FCFAF2;
+    border:1.5px solid #EAE2C4;
+    border-radius:10px;
+    padding:7px 9px;
+    margin-bottom:7px;
   }
   .crayon-row .num-badge{
-    width:26px;height:26px;border-radius:50%;
+    width:24px;height:24px;border-radius:50%;
     background: var(--chalkboard); color:#fff;
     display:flex;align-items:center;justify-content:center;
-    font-weight:800; font-size:0.8rem; flex-shrink:0;
+    font-weight:800; font-size:0.75rem; flex-shrink:0;
   }
   .crayon-row input[type="color"]{
-    width:32px;height:32px;border:none;border-radius:8px;padding:0;cursor:pointer;flex-shrink:0;
+    width:28px;height:28px;border:none;border-radius:7px;padding:0;cursor:pointer;flex-shrink:0;
     background:none;
   }
   .crayon-row input[type="text"]{
-    flex:1; padding:7px 9px; font-size:0.88rem;
+    flex:1; padding:6px 8px; font-size:0.85rem;
   }
   .crayon-row .del-btn{
-    background:none;border:none;color:#C9553F;font-size:1.1rem;cursor:pointer;
-    width:26px; flex-shrink:0; line-height:1;
+    background:none;border:none;color:#C9553F;font-size:1.05rem;cursor:pointer;
+    width:22px; flex-shrink:0; line-height:1;
     font-weight:800;
+    opacity:0.7;
   }
-  .add-color-btn{
+  .crayon-row .del-btn:hover{ opacity:1; }
+
+  .btn-secondary{
     width:100%;
     padding:9px;
-    border-radius:10px;
-    border:2px dashed var(--crayon-blue);
+    border-radius:9px;
+    border:1.5px solid var(--crayon-blue);
     background:#eaf3f8;
     color:var(--crayon-blue);
-    font-weight:800;
-    font-size:0.85rem;
+    font-weight:700;
+    font-size:0.82rem;
     cursor:pointer;
-    margin-top:4px;
+    margin-top:6px;
+    transition: background .15s ease;
   }
-  .add-color-btn:hover{ background:#dcecf4; }
+  .btn-secondary:hover{ background:#dcecf4; }
+  .btn-secondary.danger{
+    border-color:#D98F80;
+    background:#FBEAE7;
+    color:#C9553F;
+  }
+  .btn-secondary.danger:hover{ background:#f7ddd7; }
 
   .btn-primary{
     width:100%;
@@ -194,18 +228,14 @@
     color:#fff;
     font-family:'Baloo 2',sans-serif;
     font-weight:700;
-    font-size:1.05rem;
+    font-size:1.02rem;
     letter-spacing:0.02em;
     cursor:pointer;
-    box-shadow: 0 6px 0 #b83d2a;
-    margin-top: 6px;
+    box-shadow: 0 4px 0 #b83d2a;
+    margin-top: 2px;
     transition: transform .05s ease;
   }
-  .btn-primary:active{ transform: translateY(4px); box-shadow: 0 2px 0 #b83d2a; }
-
-  hr.divider{
-    border:none; border-top:2px dashed #D9CFA9; margin: 20px 0;
-  }
+  .btn-primary:active{ transform: translateY(3px); box-shadow: 0 1px 0 #b83d2a; }
 
   /* ---------- WORKSHEET PREVIEW ---------- */
   .stage{ display:flex; justify-content:center; }
@@ -213,11 +243,14 @@
     background: var(--paper);
     width: 820px;
     max-width:100%;
-    min-height: 1130px;
+    min-height: 1160px;
     border-radius: 4px;
     box-shadow: var(--shadow);
     position:relative;
-    padding: 34px 40px 44px;
+    padding: 30px 36px 26px;
+    display:flex;
+    flex-direction:column;
+    box-sizing:border-box;
   }
   .worksheet::before{
     content:"";
@@ -286,7 +319,9 @@
   .picture-section{
     display:flex;
     gap: 18px;
-    align-items:flex-start;
+    align-items:stretch;
+    flex: 1 1 auto;
+    min-height: 0;
   }
   .picture-frame{
     flex: 3.2;
@@ -294,10 +329,10 @@
     background:#fff;
     border: 2px solid #ECE4C8;
     border-radius: 14px;
-    min-height: 760px;
     padding: 12px;
     position:relative;
     overflow:hidden;
+    min-height: 0;
   }
   .number-layer{
     position:absolute;
@@ -328,7 +363,9 @@
   }
   .picture-frame img{
     max-width:100%;
-    max-height: 850px;
+    max-height: 100%;
+    width:auto;
+    height:auto;
     object-fit:contain;
     border-radius:6px;
   }
@@ -391,6 +428,7 @@
   }
   @media (max-width: 700px){
     .picture-section{ flex-direction:column; }
+    .picture-frame{ min-height: 380px; }
     .worksheet{ padding: 24px 18px 30px; }
   }
 
@@ -401,12 +439,19 @@
     .stage{ display:block; }
     .worksheet{
       box-shadow:none;
-      width:100%;
-      min-height:0;
+      width: 190mm;
+      height: 277mm;
+      min-height: 0;
       margin:0;
+      padding: 6mm 8mm;
       border-radius:0;
+      overflow:hidden;
     }
-    @page{ margin: 12mm; }
+    .worksheet::before{ inset:8px; }
+  }
+  @page{
+    size: A4;
+    margin: 10mm;
   }
 </style>
 </head>
@@ -420,71 +465,75 @@
     </div>
     <p class="brand-sub">Tạo phiếu tô màu &amp; tập viết chỉ trong 1 phút ✏️</p>
 
-    <div class="field-group">
-      <label for="wsTitle">Tiêu đề phiếu</label>
-      <input type="text" id="wsTitle" value="A Colourful Picture">
-    </div>
-
-    <div class="field-group">
-      <label for="wsInstruction">Câu hướng dẫn</label>
-      <textarea id="wsInstruction" rows="2">Read the colour words and colour each part with the correct number.</textarea>
-    </div>
-
-    <div class="field-group">
-      <label>Loại ảnh tô màu</label>
-      <div class="mode-toggle">
-        <label class="mode-option">
-          <input type="radio" name="imgMode" value="blank" id="modeBlank" checked>
-          <span class="mode-card">
-            <span class="mode-emoji">✏️</span>
-            <span class="mode-text">Ảnh <b>chưa</b> có số<br><small>app cho bấm để đánh số</small></span>
-          </span>
-        </label>
-        <label class="mode-option">
-          <input type="radio" name="imgMode" value="preset" id="modePreset">
-          <span class="mode-card">
-            <span class="mode-emoji">🔢</span>
-            <span class="mode-text">Ảnh <b>đã</b> có sẵn số<br><small>chỉ hiển thị, không đánh thêm</small></span>
-          </span>
-        </label>
-        <label class="mode-option">
-          <input type="radio" name="imgMode" value="full" id="modeFull">
-          <span class="mode-card">
-            <span class="mode-emoji">🎨</span>
-            <span class="mode-text">Ảnh <b>đã</b> có sẵn<br>số &amp; màu<br><small>ẩn luôn bảng chú thích</small></span>
-          </span>
-        </label>
+    <section class="panel">
+      <h2 class="panel-title">📝 Nội dung phiếu</h2>
+      <div class="field-group">
+        <label for="wsTitle">Tiêu đề phiếu</label>
+        <input type="text" id="wsTitle" value="A Colourful Picture">
       </div>
-    </div>
-
-    <div class="field-group">
-      <label>Tải hình tô màu lên</label>
-      <div class="upload-box" id="uploadBox" tabindex="0">
-        <span class="icon">🖼️</span>
-        <span class="txt">Bấm để chọn ảnh, kéo thả, hoặc dán (Ctrl+V)</span>
-        <input type="file" id="imgUpload" accept="image/*">
+      <div class="field-group last">
+        <label for="wsInstruction">Câu hướng dẫn</label>
+        <textarea id="wsInstruction" rows="2">Read the colour words and colour each part with the correct number.</textarea>
       </div>
-      <div class="upload-thumb" id="uploadThumb" style="display:none;"></div>
-      <div class="hint" id="numberHint">Sau khi có ảnh: bấm vào vị trí trên ảnh để đánh số 1, 2, 3... theo thứ tự. Bấm lại vào số để xoá. Kéo số để chỉnh vị trí.</div>
-      <button class="add-color-btn" id="clearNumbersBtn" type="button" style="margin-top:8px; border-color:#C9553F; background:#fbeae7; color:#C9553F;">🗑 Xoá hết số trên ảnh</button>
-    </div>
-    </div>
+    </section>
 
-    <hr class="divider">
+    <section class="panel">
+      <h2 class="panel-title">🖼️ Hình ảnh tô màu</h2>
+      <div class="field-group">
+        <label>Loại ảnh</label>
+        <div class="mode-toggle">
+          <label class="mode-option">
+            <input type="radio" name="imgMode" value="blank" id="modeBlank" checked>
+            <span class="mode-card">
+              <span class="mode-emoji">✏️</span>
+              <span class="mode-text">Chưa có số<br><small>app cho bấm để đánh số</small></span>
+            </span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="imgMode" value="preset" id="modePreset">
+            <span class="mode-card">
+              <span class="mode-emoji">🔢</span>
+              <span class="mode-text">Đã có số<br><small>chỉ hiển thị</small></span>
+            </span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="imgMode" value="full" id="modeFull">
+            <span class="mode-card">
+              <span class="mode-emoji">🎨</span>
+              <span class="mode-text">Đã có số &amp; màu<br><small>ẩn bảng chú thích</small></span>
+            </span>
+          </label>
+        </div>
+      </div>
+      <div class="field-group last">
+        <label>Tải ảnh lên</label>
+        <div class="upload-box" id="uploadBox" tabindex="0">
+          <span class="icon">🖼️</span>
+          <span class="txt">Bấm để chọn ảnh, kéo thả, hoặc dán (Ctrl+V)</span>
+          <input type="file" id="imgUpload" accept="image/*">
+        </div>
+        <div class="upload-thumb" id="uploadThumb" style="display:none;"></div>
+        <div class="hint" id="numberHint">Sau khi có ảnh: bấm vào vị trí trên ảnh để đánh số 1, 2, 3... theo thứ tự. Bấm lại vào số để xoá. Kéo số để chỉnh vị trí.</div>
+        <button class="btn-secondary danger" id="clearNumbersBtn" type="button">🗑 Xoá hết số trên ảnh</button>
+      </div>
+    </section>
 
-    <div class="field-group">
-      <label>Từ / cụm từ tập viết</label>
-      <input type="text" id="trace1" value="apple  apple  apple">
-      <div class="hint">Dòng đầu là chữ mẫu in đậm, học sinh nhìn theo và tự viết lại trên 3 dòng kẻ chấm bên dưới.</div>
-    </div>
+    <section class="panel">
+      <h2 class="panel-title">✍️ Tập viết</h2>
+      <div class="field-group last">
+        <label>Từ / cụm từ tập viết</label>
+        <input type="text" id="trace1" value="apple  apple  apple">
+        <div class="hint">Dòng đầu là chữ mẫu in đậm, học sinh nhìn theo và tự viết lại trên 3 dòng kẻ chấm bên dưới.</div>
+      </div>
+    </section>
 
-    <hr class="divider">
-
-    <div class="field-group" id="colorFieldGroup">
-      <label>Bảng số ↔ màu (tô theo số)</label>
-      <div id="colorList"></div>
-      <button class="add-color-btn" id="addColorBtn" type="button">+ Thêm màu</button>
-    </div>
+    <section class="panel" id="colorFieldGroup">
+      <h2 class="panel-title">🎨 Bảng số ↔ màu</h2>
+      <div class="field-group last">
+        <div id="colorList"></div>
+        <button class="btn-secondary" id="addColorBtn" type="button">+ Thêm màu</button>
+      </div>
+    </section>
 
     <button class="btn-primary" id="printBtn" type="button">🖨️ In / Lưu PDF</button>
   </aside>
