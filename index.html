@@ -413,15 +413,6 @@
     font-weight:800;
     width: 15px;
   }
-  .ws-footer{
-    text-align:center;
-    margin-top: 12px;
-    font-size:0.68rem;
-    font-weight:700;
-    color:#B9B29A;
-    letter-spacing:0.04em;
-  }
-
   @media screen and (max-width: 980px){
     .app{ grid-template-columns: 1fr; }
     .sidebar{ position:static; }
@@ -433,18 +424,18 @@
   }
 
   @media print{
-    html, body{ width:210mm; height:297mm; }
+    html, body{ width:210mm; height:297mm; margin:0; padding:0; }
     body{ background:#fff; }
     .sidebar, .no-print{ display:none !important; }
-    .app{ display:block; padding:0; }
-    .stage{ display:block; }
+    .app{ display:block; padding:0; margin:0; }
+    .stage{ display:block; margin:0; padding:0; }
     .worksheet{
       box-shadow:none;
-      width: 198mm;
-      height: 285mm;
+      width: 210mm;
+      height: 297mm;
       min-height: 0;
       margin:0;
-      padding: 4mm 6mm;
+      padding: 9mm 9mm;
       border-radius:0;
       overflow:hidden;
       page-break-after: avoid;
@@ -454,7 +445,7 @@
   }
   @page{
     size: A4 portrait;
-    margin: 6mm;
+    margin: 0;
   }
   /* JS fallback: forces sidebar hidden even if @media print misbehaves on some browsers */
   body.is-printing .sidebar{ display:none !important; }
@@ -572,7 +563,6 @@
         <div class="legend" id="legendOut"></div>
       </div>
 
-      <div class="ws-footer">worksheetbuilder — made for curious little hands</div>
     </div>
   </main>
 
