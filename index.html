@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lexend:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#FFFDF8;
+    --paper:#FFFFFF;
     --ink:#4B4453;
     --ink-soft:#9A93A6;
     --coral:#FF7A6B;
@@ -27,7 +27,7 @@
     --mint-border:#BFEEDD;
     --lavender:#A98CF0;
     --lavender-light:#F3EBFF;
-    --line-dash:#D8CCC0;
+    --line-dash:#C9C9C9;
     --panel-bg:#FFFDF8;
     --shadow: 0 10px 28px rgba(150,110,90,0.14);
   }
@@ -214,12 +214,33 @@
     margin-bottom:7px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
   }
-  .crayon-row .num-badge{
-    width:24px;height:24px;border-radius:50%;
-    background: var(--lavender); color:#fff;
-    display:flex;align-items:center;justify-content:center;
-    font-weight:800; font-size:0.75rem; flex-shrink:0;
+  .crayon-row .num-input{
+    width:34px; height:28px; flex-shrink:0;
+    text-align:center;
+    padding:0;
+    border-radius:8px;
+    font-weight:800;
+    font-size:0.8rem;
+    background: var(--lavender-light);
+    color: var(--ink);
+    box-shadow:none;
+    border:1.5px solid #fff;
   }
+  .number-picker{ display:flex; flex-wrap:wrap; gap:6px; }
+  .num-chip{
+    min-width:32px; height:32px; padding:0 6px;
+    border-radius:9px;
+    border:2px solid #fff;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    font-size:0.85rem;
+    color: var(--ink);
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: border-color .12s ease, transform .08s ease;
+  }
+  .num-chip:hover{ transform: translateY(-1px); }
+  .num-chip.active{ border-color: var(--ink); box-shadow:0 0 0 2px #fff inset; }
   .crayon-row input[type="color"]{
     width:28px;height:28px;border:none;border-radius:8px;padding:0;cursor:pointer;flex-shrink:0;
     background:none;
@@ -422,14 +443,6 @@
     color: var(--ink);
     white-space:nowrap;
   }
-  .legend-item .crayon{
-    width: 9px;
-    height: 13px;
-    border-radius: 2px 2px 1px 1px;
-    position:relative;
-    flex-shrink:0;
-    box-shadow: inset -1.5px 0 2px rgba(0,0,0,0.15);
-  }
   .legend-item .num{
     font-weight:800;
     width: 13px;
@@ -532,7 +545,7 @@
           </label>
         </div>
       </div>
-      <div class="field-group last">
+      <div class="field-group">
         <label>Tải ảnh lên</label>
         <div class="upload-box" id="uploadBox" tabindex="0">
           <span class="icon">🖼️</span>
@@ -540,8 +553,12 @@
           <input type="file" id="imgUpload" accept="image/*">
         </div>
         <div class="upload-thumb" id="uploadThumb" style="display:none;"></div>
-        <div class="hint" id="numberHint">Sau khi có ảnh: bấm vào vị trí trên ảnh để đánh số 1, 2, 3... theo thứ tự. Bấm lại vào số để xoá. Kéo số để chỉnh vị trí.</div>
-        <button class="btn-secondary danger" id="clearNumbersBtn" type="button">🗑 Xoá hết số trên ảnh</button>
+        <div class="hint" id="numberHint">Chọn 1 số bên dưới rồi bấm lên ảnh để đóng dấu số đó — bấm nhiều chỗ để dùng lại cùng 1 số, không cần theo thứ tự. Bấm lại vào số trên ảnh để xoá. Kéo số để chỉnh vị trí.</div>
+      </div>
+      <div class="field-group last" id="numberPickerGroup">
+        <label>Số đang chọn để đánh dấu</label>
+        <div class="number-picker" id="numberPicker"></div>
+        <button class="btn-secondary danger" id="clearNumbersBtn" type="button" style="margin-top:10px;">🗑 Xoá hết số trên ảnh</button>
       </div>
     </section>
 
@@ -612,9 +629,9 @@
   function applyImgMode(){
     const numberLayer = $('numberLayer');
     const hint = $('numberHint');
-    const clearBtn = $('clearNumbersBtn');
     const colorFieldGroup = $('colorFieldGroup');
     const legendOut = $('legendOut');
+    const numberPickerGroup = $('numberPickerGroup');
 
     const showLegend = (imgMode !== 'full');
     colorFieldGroup.style.display = showLegend ? 'block' : 'none';
@@ -622,7 +639,7 @@
 
     if(imgMode === 'preset' || imgMode === 'full'){
       numberLayer.style.pointerEvents = 'none';
-      clearBtn.style.display = 'none';
+      numberPickerGroup.style.display = 'none';
       markers = [];
       renderMarkers();
       hint.textContent = imgMode === 'full'
@@ -630,8 +647,8 @@
         : 'Ảnh này đã có số sẵn — app chỉ hiển thị, không thêm số nữa. Bạn chỉ cần khớp bảng màu bên dưới với số có trong ảnh.';
     } else {
       numberLayer.style.pointerEvents = 'auto';
-      hint.textContent = 'Sau khi có ảnh: bấm vào vị trí trên ảnh để đánh số 1, 2, 3... theo thứ tự. Bấm lại vào số để xoá. Kéo số để chỉnh vị trí.';
-      clearBtn.style.display = 'block';
+      numberPickerGroup.style.display = 'block';
+      hint.textContent = 'Chọn 1 số bên dưới rồi bấm lên ảnh để đóng dấu số đó — bấm nhiều chỗ để dùng lại cùng 1 số, không cần theo thứ tự. Bấm lại vào số trên ảnh để xoá. Kéo số để chỉnh vị trí.';
     }
   }
 
@@ -643,7 +660,8 @@
   });
 
   // ---------- Image upload (file picker, drag-drop, paste) ----------
-  let markers = []; // {xPct, yPct}
+  let markers = []; // {xPct, yPct, number}
+  let activeNumber = '1';
 
   function renderMarkers(){
     const layer = $('numberLayer');
@@ -653,7 +671,7 @@
       el.className = 'number-marker';
       el.style.left = m.xPct + '%';
       el.style.top = m.yPct + '%';
-      el.textContent = i + 1;
+      el.textContent = m.number;
       el.dataset.idx = i;
       layer.appendChild(el);
     });
@@ -769,12 +787,12 @@
       dragMoved = false;
       return;
     }
-    // click on empty space -> add a new numbered marker
+    // click on empty space -> stamp the currently selected number
     let xPct = ((e.clientX - rect.left) / rect.width) * 100;
     let yPct = ((e.clientY - rect.top) / rect.height) * 100;
     xPct = Math.max(0, Math.min(100, xPct));
     yPct = Math.max(0, Math.min(100, yPct));
-    markers.push({xPct, yPct});
+    markers.push({xPct, yPct, number: activeNumber});
     renderMarkers();
   });
 
@@ -794,19 +812,41 @@
 
   // ---------- Colour legend ----------
   const defaultColors = [
-    {name:'green',  hex:'#4CAF50'},
-    {name:'pink',   hex:'#F48FB1'},
-    {name:'blue',   hex:'#3A7CA5'},
-    {name:'orange', hex:'#F2994A'},
-    {name:'black',  hex:'#2B2B2B'},
-    {name:'yellow', hex:'#F2C94C'},
-    {name:'brown',  hex:'#8B5E3C'},
-    {name:'red',    hex:'#E8503A'},
-    {name:'purple', hex:'#9B59B6'},
-    {name:'white',  hex:'#F5F5F0'}
+    {number:'1', name:'green',  hex:'#4CAF50'},
+    {number:'2', name:'pink',   hex:'#F48FB1'},
+    {number:'3', name:'blue',   hex:'#3A7CA5'},
+    {number:'4', name:'orange', hex:'#F2994A'},
+    {number:'5', name:'black',  hex:'#2B2B2B'},
+    {number:'6', name:'yellow', hex:'#F2C94C'},
+    {number:'7', name:'brown',  hex:'#8B5E3C'},
+    {number:'8', name:'red',    hex:'#E8503A'},
+    {number:'9', name:'purple', hex:'#9B59B6'},
+    {number:'10',name:'white',  hex:'#F5F5F0'}
   ];
 
   let colors = [...defaultColors];
+
+  function renderNumberPicker(){
+    const picker = $('numberPicker');
+    picker.innerHTML = '';
+    // if the active number no longer exists in the list, fall back to the first one
+    if(!colors.some(c => c.number === activeNumber) && colors.length){
+      activeNumber = colors[0].number;
+    }
+    colors.forEach(c => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'num-chip' + (c.number === activeNumber ? ' active' : '');
+      chip.style.background = c.hex + '55';
+      chip.textContent = c.number || '?';
+      chip.title = c.name || '';
+      chip.addEventListener('click', () => {
+        activeNumber = c.number;
+        renderNumberPicker();
+      });
+      picker.appendChild(chip);
+    });
+  }
 
   function renderColorControls(){
     const list = $('colorList');
@@ -815,7 +855,7 @@
       const row = document.createElement('div');
       row.className = 'crayon-row';
       row.innerHTML = `
-        <div class="num-badge">${i+1}</div>
+        <input type="text" class="num-input" value="${c.number}" data-idx="${i}" maxlength="3">
         <input type="color" value="${c.hex}" data-idx="${i}" class="color-picker">
         <input type="text" value="${c.name}" data-idx="${i}" class="color-name" placeholder="colour name">
         <button class="del-btn" data-idx="${i}" title="Xoá">✕</button>
@@ -823,16 +863,24 @@
       list.appendChild(row);
     });
 
+    list.querySelectorAll('.num-input').forEach(el => {
+      el.addEventListener('input', (e) => {
+        colors[+e.target.dataset.idx].number = e.target.value.trim();
+        renderLegendOutput();
+        renderNumberPicker();
+      });
+    });
     list.querySelectorAll('.color-picker').forEach(el => {
       el.addEventListener('input', (e) => {
         colors[+e.target.dataset.idx].hex = e.target.value;
-        renderLegendOutput();
+        renderNumberPicker();
       });
     });
     list.querySelectorAll('.color-name').forEach(el => {
       el.addEventListener('input', (e) => {
         colors[+e.target.dataset.idx].name = e.target.value;
         renderLegendOutput();
+        renderNumberPicker();
       });
     });
     list.querySelectorAll('.del-btn').forEach(el => {
@@ -840,6 +888,7 @@
         colors.splice(+e.target.dataset.idx, 1);
         renderColorControls();
         renderLegendOutput();
+        renderNumberPicker();
       });
     });
   }
@@ -847,26 +896,25 @@
   function renderLegendOutput(){
     const out = $('legendOut');
     out.innerHTML = '';
-    colors.forEach((c, i) => {
+    colors.forEach((c) => {
       const item = document.createElement('div');
       item.className = 'legend-item';
-      item.innerHTML = `
-        <span class="num">${i+1}.</span>
-        <span class="crayon" style="background:${c.hex};"></span>
-        <span>${c.name || '—'}</span>
-      `;
+      item.innerHTML = `<span class="num">${c.number}.</span><span>${c.name || '—'}</span>`;
       out.appendChild(item);
     });
   }
 
   $('addColorBtn').addEventListener('click', () => {
-    colors.push({name:'', hex:'#999999'});
+    const nextNumber = String(colors.length + 1);
+    colors.push({number: nextNumber, name:'', hex:'#999999'});
     renderColorControls();
     renderLegendOutput();
+    renderNumberPicker();
   });
 
   renderColorControls();
   renderLegendOutput();
+  renderNumberPicker();
 
   // ---------- Print ----------
   // ---------- Print (filename = vocab word + date) ----------
