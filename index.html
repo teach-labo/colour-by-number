@@ -451,17 +451,27 @@
     .app{ display:block; padding:0; margin:0; }
     .stage{ display:block; margin:0; padding:0; }
     .worksheet{
+      background:#fff;
       box-shadow:none;
       width: 210mm;
       height: 297mm;
       min-height: 0;
       margin:0;
-      padding: 9mm 9mm;
+      padding: 6mm 6mm;
       border-radius:0;
       overflow:hidden;
       page-break-after: avoid;
       page-break-inside: avoid;
     }
+    .picture-frame{ border-color:#fff; padding:2px; }
+    .number-layer{ inset:2px; }
+    .ws-header{ margin-bottom:0; }
+    .ws-title{ font-size:1.15rem; margin:0 0 2px; }
+    .ws-instructions{ font-size:0.66rem; margin-bottom:5px; }
+    .trace-section{ margin-bottom:5px; }
+    .trace-line{ font-size:1.02rem; padding-bottom:1px; }
+    .content-area{ gap:5px; }
+    .legend-bar{ column-gap:12px; }
   }
   @page{
     size: A4 portrait;
