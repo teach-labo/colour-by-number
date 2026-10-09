@@ -123,6 +123,35 @@
     flex-shrink:0;
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
   }
+  .panel-title .switch{
+    margin-left:auto;
+    position:relative;
+    width:38px; height:22px;
+    flex-shrink:0;
+    cursor:pointer;
+  }
+  .panel-title .switch input{
+    position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer;
+  }
+  .panel-title .switch-track{
+    position:absolute; inset:0;
+    background:#E3D9E8;
+    border-radius:999px;
+    transition: background .15s ease;
+  }
+  .panel-title .switch-track::before{
+    content:"";
+    position:absolute;
+    left:2px; top:2px;
+    width:18px; height:18px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 1px 3px rgba(0,0,0,0.2);
+    transition: transform .15s ease;
+  }
+  .panel-title .switch input:checked + .switch-track{ background: var(--pink); }
+  .panel-title .switch input:checked + .switch-track::before{ transform: translateX(16px); }
+  .panel-title .switch input:focus-visible + .switch-track{ outline:2px solid var(--sky); outline-offset:2px; }
 
   .field-group{ margin-bottom: 14px; }
   .field-group.last{ margin-bottom: 0; }
@@ -298,6 +327,15 @@
 
   /* ---------- WORKSHEET PREVIEW ---------- */
   .stage{ display:flex; justify-content:center; }
+  .pages-wrap{ display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .page-divider{
+    width:820px; max-width:100%;
+    text-align:center;
+    font-size:0.72rem;
+    font-weight:700;
+    color: var(--ink-soft);
+    padding:6px 0;
+  }
   .worksheet{
     background: var(--paper);
     width: 820px;
@@ -313,7 +351,7 @@
   }
   .ws-header{
     display:flex; justify-content:space-between; align-items:flex-start;
-    margin-bottom: 2px;
+    margin-bottom: 0;
   }
   .ws-logo{
     font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.1rem;
@@ -321,46 +359,46 @@
   }
   .ws-logo .dot{ color: var(--coral); }
   .ws-name-line{
-    font-weight:700; font-size:0.76rem; color:var(--ink);
-    display:flex; align-items:center; gap:6px;
+    font-weight:700; font-size:0.68rem; color:var(--ink);
+    display:flex; align-items:center; gap:5px;
   }
   .ws-name-line .blank{
-    border-bottom:1.5px solid var(--ink); width:140px; display:inline-block; height:12px;
+    border-bottom:1.5px solid var(--ink); width:110px; display:inline-block; height:10px;
   }
   .ws-title{
     font-family:'Baloo 2',sans-serif;
     font-weight:800;
-    font-size:1.3rem;
+    font-size:1.05rem;
     text-align:center;
     color: var(--ink);
-    margin: 0 0 3px;
+    margin: 0 0 1px;
   }
   .ws-instructions{
     text-align:center;
     font-weight:700;
-    font-size:0.7rem;
+    font-size:0.62rem;
     color:#5a5f4f;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
     padding: 0 20px;
   }
 
   /* tracing section */
-  .trace-section{ margin-bottom: 8px; }
+  .trace-section{ margin-bottom: 5px; }
   .trace-row{ margin-bottom: 0; }
   .trace-label{
-    font-size:0.58rem; font-weight:800; color:#9a9482; text-transform:uppercase;
-    letter-spacing:0.06em; margin-bottom:2px;
+    font-size:0.52rem; font-weight:800; color:#9a9482; text-transform:uppercase;
+    letter-spacing:0.06em; margin-bottom:1px;
   }
   .trace-line{
     font-family:'Lexend', sans-serif;
     font-weight: 700;
-    font-size: 1.15rem;
-    line-height: 1.15;
+    font-size: 0.92rem;
+    line-height: 1.05;
     letter-spacing: 0.03em;
     white-space: nowrap;
     overflow:hidden;
-    border-bottom: 1.5px dashed var(--line-dash);
-    padding-bottom: 2px;
+    border-bottom: 1px dashed var(--line-dash);
+    padding-bottom: 1px;
     color: var(--ink);
   }
   .trace-line.blank-line{
@@ -373,10 +411,18 @@
     flex-direction:column;
     flex: 1 1 auto;
     min-height: 0;
-    gap: 8px;
+    gap: 6px;
+  }
+  .picture-slot{
+    flex: 1 1 auto;
+    min-height: 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
   }
   .picture-frame{
     flex: 1 1 auto;
+    width:100%; height:100%;
     display:flex; align-items:center; justify-content:center;
     background:#fff;
     border: 2px solid #ECE4C8;
@@ -386,6 +432,13 @@
     overflow:hidden;
     min-height: 0;
   }
+  .picture-frame.has-image{
+    flex: 0 1 auto;
+    width:auto; height:auto;
+    max-width:100%;
+    max-height:100%;
+    aspect-ratio: var(--img-ar, auto);
+  }
   .number-layer{
     position:absolute;
     inset:5px;
@@ -393,28 +446,38 @@
   }
   .number-marker{
     position:absolute;
-    min-width:22px;
+    min-width:16px;
     color: var(--ink);
-    font-family:'Baloo 2',sans-serif;
-    font-weight:800;
-    font-size:1.05rem;
+    font-family:'Lexend', sans-serif;
+    font-weight:600;
+    font-size:0.72rem;
     line-height:1;
     display:flex; align-items:center; justify-content:center;
     transform: translate(-50%,-50%);
     cursor: grab;
     user-select:none;
     text-shadow:
-      -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff,
-      -1.5px 1.5px 0 #fff, 1.5px 1.5px 0 #fff,
-      0 -1.5px 0 #fff, 0 1.5px 0 #fff,
-      -1.5px 0 0 #fff, 1.5px 0 0 #fff;
+      -1px -1px 0 #fff, 1px -1px 0 #fff,
+      -1px 1px 0 #fff, 1px 1px 0 #fff,
+      0 -1px 0 #fff, 0 1px 0 #fff,
+      -1px 0 0 #fff, 1px 0 0 #fff;
   }
   .number-marker:active{ cursor:grabbing; }
   .picture-frame img{
     max-width:100%;
     max-height: 100%;
-    width:auto;
-    height:auto;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    border-radius:6px;
+    display:block;
+  }
+  .baked-canvas{
+    display:none;
+    max-width:100%;
+    max-height:100%;
+    width:100%;
+    height:100%;
     object-fit:contain;
     border-radius:6px;
   }
@@ -430,29 +493,29 @@
     display:flex;
     flex-wrap:wrap;
     justify-content:center;
-    row-gap: 4px;
-    column-gap: 16px;
+    row-gap: 3px;
+    column-gap: 12px;
   }
   .legend-item{
     display:flex;
     align-items:center;
-    gap:5px;
+    gap:4px;
     font-family:'Baloo 2',sans-serif;
-    font-size:0.72rem;
+    font-size:0.66rem;
     font-weight:600;
     color: var(--ink);
     white-space:nowrap;
   }
   .legend-item .num{
     font-weight:800;
-    width: 13px;
+    width: 12px;
   }
   @media screen and (max-width: 980px){
     .app{ grid-template-columns: 1fr; }
     .sidebar{ position:static; }
   }
   @media screen and (max-width: 700px){
-    .picture-frame{ min-height: 320px; }
+    .picture-frame:not(.has-image){ min-height: 320px; }
     .worksheet{ padding: 18px 14px 16px; }
   }
 
@@ -463,6 +526,7 @@
     .sidebar, .no-print{ display:none !important; }
     .app{ display:block; padding:0; margin:0; }
     .stage{ display:block; margin:0; padding:0; }
+    .pages-wrap{ display:block; }
     .worksheet{
       background:#fff;
       box-shadow:none;
@@ -473,18 +537,22 @@
       padding: 6mm 6mm;
       border-radius:0;
       overflow:hidden;
-      page-break-after: avoid;
       page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    #worksheet1{
+      page-break-after: always;
+      break-after: page;
+    }
+    #worksheet2{
+      page-break-before: always;
+      break-before: page;
     }
     .picture-frame{ border-color:#fff; padding:2px; }
     .number-layer{ inset:2px; }
-    .ws-header{ margin-bottom:0; }
-    .ws-title{ font-size:1.15rem; margin:0 0 2px; }
-    .ws-instructions{ font-size:0.66rem; margin-bottom:5px; }
-    .trace-section{ margin-bottom:5px; }
-    .trace-line{ font-size:1.02rem; padding-bottom:1px; }
-    .content-area{ gap:5px; }
-    .legend-bar{ column-gap:12px; }
+    .picture-frame img.ws-picture{ display:none; }
+    .picture-frame .number-layer{ display:none !important; }
+    .picture-frame .baked-canvas.has-content{ display:block; }
   }
   @page{
     size: A4 portrait;
@@ -506,38 +574,45 @@
     <p class="brand-sub">Tạo phiếu tô màu &amp; tập viết chỉ trong 1 phút ✏️</p>
 
     <section class="panel panel-yellow">
-      <h2 class="panel-title"><span class="badge">📝</span> Nội dung phiếu</h2>
-      <div class="field-group">
-        <label for="wsTitle">Tiêu đề phiếu</label>
-        <input type="text" id="wsTitle" value="A Colourful Picture">
-      </div>
+      <h2 class="panel-title">
+        <span class="badge">📝</span> Nội dung phiếu
+        <label class="switch">
+          <input type="checkbox" id="traceEnabled" checked>
+          <span class="switch-track"></span>
+        </label>
+      </h2>
       <div class="field-group last">
-        <label for="wsInstruction">Câu hướng dẫn</label>
+        <label for="wsInstruction">Câu hướng dẫn (dùng chung cho cả 2 trang)</label>
         <textarea id="wsInstruction" rows="2">Read the colour words and colour each part with the correct number.</textarea>
+        <div class="hint">Công tắc góc trên bật/tắt phần tập viết cho cả 2 trang. Tiêu đề mỗi trang tự lấy theo từ tập viết của trang đó.</div>
       </div>
     </section>
 
     <section class="panel panel-blue">
-      <h2 class="panel-title"><span class="badge">🖼️</span> Hình ảnh tô màu</h2>
+      <h2 class="panel-title"><span class="badge">1️⃣</span> Trang 1 — mặt trước</h2>
+      <div class="field-group">
+        <label>Từ / cụm từ tập viết (cũng là tiêu đề trang)</label>
+        <input type="text" id="traceWord1" value="apple  apple  apple">
+      </div>
       <div class="field-group">
         <label>Loại ảnh</label>
         <div class="mode-toggle">
           <label class="mode-option">
-            <input type="radio" name="imgMode" value="blank" id="modeBlank" checked>
+            <input type="radio" name="imgMode1" value="blank" id="modeBlank1" checked>
             <span class="mode-card">
               <span class="mode-emoji">✏️</span>
               <span class="mode-text">Chưa có số<br><small>app cho bấm để đánh số</small></span>
             </span>
           </label>
           <label class="mode-option">
-            <input type="radio" name="imgMode" value="preset" id="modePreset">
+            <input type="radio" name="imgMode1" value="preset" id="modePreset1">
             <span class="mode-card">
               <span class="mode-emoji">🔢</span>
               <span class="mode-text">Đã có số<br><small>chỉ hiển thị</small></span>
             </span>
           </label>
           <label class="mode-option">
-            <input type="radio" name="imgMode" value="full" id="modeFull">
+            <input type="radio" name="imgMode1" value="full" id="modeFull1">
             <span class="mode-card">
               <span class="mode-emoji">🎨</span>
               <span class="mode-text">Đã có số &amp; màu<br><small>ẩn bảng chú thích</small></span>
@@ -547,68 +622,142 @@
       </div>
       <div class="field-group">
         <label>Tải ảnh lên</label>
-        <div class="upload-box" id="uploadBox" tabindex="0">
+        <div class="upload-box" id="uploadBox1" tabindex="0">
           <span class="icon">🖼️</span>
           <span class="txt">Bấm để chọn ảnh, kéo thả, hoặc dán (Ctrl+V)</span>
-          <input type="file" id="imgUpload" accept="image/*">
+          <input type="file" id="imgUpload1" accept="image/*">
         </div>
-        <div class="upload-thumb" id="uploadThumb" style="display:none;"></div>
-        <div class="hint" id="numberHint">Chọn 1 số bên dưới rồi bấm lên ảnh để đóng dấu số đó — bấm nhiều chỗ để dùng lại cùng 1 số, không cần theo thứ tự. Bấm lại vào số trên ảnh để xoá. Kéo số để chỉnh vị trí.</div>
+        <div class="upload-thumb" id="uploadThumb1" style="display:none;"></div>
+        <div class="hint" id="numberHint1">Chọn 1 số bên dưới rồi bấm lên ảnh để đóng dấu số đó — bấm nhiều chỗ để dùng lại cùng 1 số, không cần theo thứ tự. Bấm lại vào số trên ảnh để xoá. Kéo số để chỉnh vị trí.</div>
       </div>
-      <div class="field-group last" id="numberPickerGroup">
+      <div class="field-group last" id="numberPickerGroup1">
         <label>Số đang chọn để đánh dấu</label>
-        <div class="number-picker" id="numberPicker"></div>
-        <button class="btn-secondary danger" id="clearNumbersBtn" type="button" style="margin-top:10px;">🗑 Xoá hết số trên ảnh</button>
+        <div class="number-picker" id="numberPicker1"></div>
+        <button class="btn-secondary danger" id="clearNumbersBtn1" type="button" style="margin-top:10px;">🗑 Xoá hết số trên ảnh</button>
       </div>
     </section>
 
     <section class="panel panel-pink">
-      <h2 class="panel-title"><span class="badge">✍️</span> Tập viết</h2>
-      <div class="field-group last">
-        <label>Từ / cụm từ tập viết</label>
-        <input type="text" id="trace1" value="apple  apple  apple">
-        <div class="hint">Dòng đầu là chữ mẫu in đậm, học sinh nhìn theo và tự viết lại trên 3 dòng kẻ chấm bên dưới.</div>
+      <h2 class="panel-title"><span class="badge">2️⃣</span> Trang 2 — mặt sau</h2>
+      <div class="field-group">
+        <label>Từ / cụm từ tập viết (cũng là tiêu đề trang)</label>
+        <input type="text" id="traceWord2" value="banana  banana  banana">
+      </div>
+      <div class="field-group">
+        <label>Loại ảnh</label>
+        <div class="mode-toggle">
+          <label class="mode-option">
+            <input type="radio" name="imgMode2" value="blank" id="modeBlank2" checked>
+            <span class="mode-card">
+              <span class="mode-emoji">✏️</span>
+              <span class="mode-text">Chưa có số<br><small>app cho bấm để đánh số</small></span>
+            </span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="imgMode2" value="preset" id="modePreset2">
+            <span class="mode-card">
+              <span class="mode-emoji">🔢</span>
+              <span class="mode-text">Đã có số<br><small>chỉ hiển thị</small></span>
+            </span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="imgMode2" value="full" id="modeFull2">
+            <span class="mode-card">
+              <span class="mode-emoji">🎨</span>
+              <span class="mode-text">Đã có số &amp; màu<br><small>ẩn bảng chú thích</small></span>
+            </span>
+          </label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Tải ảnh lên</label>
+        <div class="upload-box" id="uploadBox2" tabindex="0">
+          <span class="icon">🖼️</span>
+          <span class="txt">Bấm để chọn ảnh, kéo thả, hoặc dán (Ctrl+V)</span>
+          <input type="file" id="imgUpload2" accept="image/*">
+        </div>
+        <div class="upload-thumb" id="uploadThumb2" style="display:none;"></div>
+        <div class="hint" id="numberHint2">Chọn 1 số bên dưới rồi bấm lên ảnh để đóng dấu số đó — bấm nhiều chỗ để dùng lại cùng 1 số, không cần theo thứ tự. Bấm lại vào số trên ảnh để xoá. Kéo số để chỉnh vị trí.</div>
+      </div>
+      <div class="field-group last" id="numberPickerGroup2">
+        <label>Số đang chọn để đánh dấu</label>
+        <div class="number-picker" id="numberPicker2"></div>
+        <button class="btn-secondary danger" id="clearNumbersBtn2" type="button" style="margin-top:10px;">🗑 Xoá hết số trên ảnh</button>
       </div>
     </section>
 
     <section class="panel panel-mint" id="colorFieldGroup">
-      <h2 class="panel-title"><span class="badge">🎨</span> Bảng số ↔ màu</h2>
+      <h2 class="panel-title"><span class="badge">🎨</span> Bảng số ↔ màu (dùng chung)</h2>
       <div class="field-group last">
         <div id="colorList"></div>
         <button class="btn-secondary" id="addColorBtn" type="button">+ Thêm màu</button>
       </div>
     </section>
 
-    <button class="btn-primary" id="printBtn" type="button">🖨️ In / Lưu PDF</button>
+    <button class="btn-primary" id="printBtn" type="button">🖨️ In / Lưu PDF (2 trang)</button>
   </aside>
 
-  <!-- ===================== WORKSHEET PREVIEW ===================== -->
+  <!-- ===================== WORKSHEET PREVIEW (2 pages) ===================== -->
   <main class="stage">
-    <div class="worksheet" id="worksheet">
-      <div class="ws-header">
-        <div class="ws-name-line">Date: <span class="blank"></span></div>
-        <div class="ws-name-line">Name: <span class="blank"></span></div>
-      </div>
+    <div class="pages-wrap">
 
-      <h1 class="ws-title" id="outTitle">A Colourful Picture</h1>
-      <p class="ws-instructions" id="outInstruction">Read the colour words and colour each part with the correct number.</p>
+      <div class="worksheet" id="worksheet1">
+        <div class="ws-header">
+          <div class="ws-name-line">Date: <span class="blank"></span></div>
+          <div class="ws-name-line">Name: <span class="blank"></span></div>
+        </div>
 
-      <div class="trace-section">
-        <div class="trace-row">
-          <div class="trace-label">Copy the word</div>
-          <div class="trace-line" id="outTrace1">apple  apple  apple</div>
-          <div class="trace-line blank-line">&nbsp;</div>
-          <div class="trace-line blank-line">&nbsp;</div>
-          <div class="trace-line blank-line">&nbsp;</div>
+        <h1 class="ws-title" id="ws1Title">apple  apple  apple</h1>
+        <p class="ws-instructions" id="ws1Instruction">Read the colour words and colour each part with the correct number.</p>
+
+        <div class="trace-section" id="ws1TraceSection">
+          <div class="trace-row">
+            <div class="trace-label">Copy the word</div>
+            <div class="trace-line" id="ws1TraceModel">apple  apple  apple</div>
+            <div class="trace-line blank-line">&nbsp;</div>
+            <div class="trace-line blank-line">&nbsp;</div>
+            <div class="trace-line blank-line">&nbsp;</div>
+          </div>
+        </div>
+
+        <div class="content-area">
+          <div class="picture-slot">
+            <div class="picture-frame" id="pictureFrame1">
+              <div class="picture-placeholder" id="picturePlaceholder1">Ảnh tô màu của bạn<br>sẽ hiện ở đây</div>
+              <div class="number-layer" id="numberLayer1" style="display:none;"></div>
+              <canvas class="baked-canvas" id="bakedCanvas1"></canvas>
+            </div>
+          </div>
+          <div class="legend-bar" id="legendOut1"></div>
         </div>
       </div>
 
-      <div class="content-area">
-        <div class="picture-frame" id="pictureFrame">
-          <div class="picture-placeholder" id="picturePlaceholder">Ảnh tô màu của bạn<br>sẽ hiện ở đây</div>
-          <div class="number-layer" id="numberLayer" style="display:none;"></div>
+      <div class="page-divider no-print">— Hết trang 1, trang 2 bắt đầu ở đây (sẽ tự ngắt trang khi in) —</div>
+
+      <div class="worksheet" id="worksheet2">
+        <h1 class="ws-title" id="ws2Title">banana  banana  banana</h1>
+        <p class="ws-instructions" id="ws2Instruction">Read the colour words and colour each part with the correct number.</p>
+
+        <div class="trace-section" id="ws2TraceSection">
+          <div class="trace-row">
+            <div class="trace-label">Copy the word</div>
+            <div class="trace-line" id="ws2TraceModel">banana  banana  banana</div>
+            <div class="trace-line blank-line">&nbsp;</div>
+            <div class="trace-line blank-line">&nbsp;</div>
+            <div class="trace-line blank-line">&nbsp;</div>
+          </div>
         </div>
-        <div class="legend-bar" id="legendOut"></div>
+
+        <div class="content-area">
+          <div class="picture-slot">
+            <div class="picture-frame" id="pictureFrame2">
+              <div class="picture-placeholder" id="picturePlaceholder2">Ảnh tô màu của bạn<br>sẽ hiện ở đây</div>
+              <div class="number-layer" id="numberLayer2" style="display:none;"></div>
+              <canvas class="baked-canvas" id="bakedCanvas2"></canvas>
+            </div>
+          </div>
+          <div class="legend-bar" id="legendOut2"></div>
+        </div>
       </div>
 
     </div>
@@ -619,198 +768,7 @@
 <script>
   const $ = (id) => document.getElementById(id);
 
-  // ---------- Title & instruction live binding ----------
-  $('wsTitle').addEventListener('input', e => $('outTitle').textContent = e.target.value || ' ');
-  $('wsInstruction').addEventListener('input', e => $('outInstruction').textContent = e.target.value || ' ');
-
-  // ---------- Image mode: blank (click to number) vs preset (already numbered) ----------
-  let imgMode = 'blank';
-
-  function applyImgMode(){
-    const numberLayer = $('numberLayer');
-    const hint = $('numberHint');
-    const colorFieldGroup = $('colorFieldGroup');
-    const legendOut = $('legendOut');
-    const numberPickerGroup = $('numberPickerGroup');
-
-    const showLegend = (imgMode !== 'full');
-    colorFieldGroup.style.display = showLegend ? 'block' : 'none';
-    legendOut.style.display = showLegend ? 'flex' : 'none';
-
-    if(imgMode === 'preset' || imgMode === 'full'){
-      numberLayer.style.pointerEvents = 'none';
-      numberPickerGroup.style.display = 'none';
-      markers = [];
-      renderMarkers();
-      hint.textContent = imgMode === 'full'
-        ? 'Ảnh này đã có sẵn số và màu — app chỉ hiển thị, bảng chú thích màu được ẩn đi vì không cần dùng.'
-        : 'Ảnh này đã có số sẵn — app chỉ hiển thị, không thêm số nữa. Bạn chỉ cần khớp bảng màu bên dưới với số có trong ảnh.';
-    } else {
-      numberLayer.style.pointerEvents = 'auto';
-      numberPickerGroup.style.display = 'block';
-      hint.textContent = 'Chọn 1 số bên dưới rồi bấm lên ảnh để đóng dấu số đó — bấm nhiều chỗ để dùng lại cùng 1 số, không cần theo thứ tự. Bấm lại vào số trên ảnh để xoá. Kéo số để chỉnh vị trí.';
-    }
-  }
-
-  document.querySelectorAll('input[name="imgMode"]').forEach(radio => {
-    radio.addEventListener('change', (e) => {
-      imgMode = e.target.value;
-      applyImgMode();
-    });
-  });
-
-  // ---------- Image upload (file picker, drag-drop, paste) ----------
-  let markers = []; // {xPct, yPct, number}
-  let activeNumber = '1';
-
-  function renderMarkers(){
-    const layer = $('numberLayer');
-    layer.innerHTML = '';
-    markers.forEach((m, i) => {
-      const el = document.createElement('div');
-      el.className = 'number-marker';
-      el.style.left = m.xPct + '%';
-      el.style.top = m.yPct + '%';
-      el.textContent = m.number;
-      el.dataset.idx = i;
-      layer.appendChild(el);
-    });
-  }
-
-  function loadImageFile(file){
-    if(!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const frame = $('pictureFrame');
-      let img = frame.querySelector('img.ws-picture');
-      if(!img){
-        img = document.createElement('img');
-        img.className = 'ws-picture';
-        img.alt = 'worksheet picture';
-        frame.insertBefore(img, $('numberLayer'));
-      }
-      img.src = ev.target.result;
-      $('picturePlaceholder').style.display = 'none';
-      $('numberLayer').style.display = 'block';
-      markers = [];
-      renderMarkers();
-
-      const thumb = $('uploadThumb');
-      thumb.style.display = 'flex';
-      thumb.innerHTML = `<img src="${ev.target.result}"><span>${file.name || 'pasted-image'}</span>`;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  $('imgUpload').addEventListener('change', (e) => {
-    loadImageFile(e.target.files[0]);
-  });
-
-  const uploadBox = $('uploadBox');
-
-  // Drag & drop image file
-  ['dragenter','dragover'].forEach(evt => {
-    uploadBox.addEventListener(evt, (e) => {
-      e.preventDefault(); e.stopPropagation();
-      uploadBox.classList.add('drag-over');
-    });
-  });
-  ['dragleave','drop'].forEach(evt => {
-    uploadBox.addEventListener(evt, (e) => {
-      e.preventDefault(); e.stopPropagation();
-      uploadBox.classList.remove('drag-over');
-    });
-  });
-  uploadBox.addEventListener('drop', (e) => {
-    const file = e.dataTransfer.files && e.dataTransfer.files[0];
-    if(file) loadImageFile(file);
-  });
-
-  // Paste (Ctrl+V) — works when the upload box is focused, or anywhere on the page
-  function handlePasteEvent(e){
-    const items = (e.clipboardData || window.clipboardData).items;
-    if(!items) return;
-    for(const item of items){
-      if(item.type.startsWith('image/')){
-        const file = item.getAsFile();
-        loadImageFile(file);
-        e.preventDefault();
-        break;
-      }
-    }
-  }
-  uploadBox.addEventListener('paste', handlePasteEvent);
-  document.addEventListener('paste', handlePasteEvent);
-  uploadBox.addEventListener('click', () => uploadBox.focus());
-
-  // ---------- Click-to-number, drag-to-move, click-to-delete ----------
-  const numberLayer = $('numberLayer');
-  let dragIdx = null, dragMoved = false, dragStart = {x:0,y:0};
-
-  numberLayer.addEventListener('pointerdown', (e) => {
-    const marker = e.target.closest('.number-marker');
-    dragMoved = false;
-    dragStart = {x:e.clientX, y:e.clientY};
-    if(marker){
-      dragIdx = +marker.dataset.idx;
-      e.stopPropagation();
-    } else {
-      dragIdx = null;
-    }
-  });
-
-  numberLayer.addEventListener('pointermove', (e) => {
-    if(dragIdx === null) return;
-    if(Math.abs(e.clientX - dragStart.x) > 3 || Math.abs(e.clientY - dragStart.y) > 3){
-      dragMoved = true;
-    }
-    if(!dragMoved) return;
-    const rect = numberLayer.getBoundingClientRect();
-    let xPct = ((e.clientX - rect.left) / rect.width) * 100;
-    let yPct = ((e.clientY - rect.top) / rect.height) * 100;
-    xPct = Math.max(0, Math.min(100, xPct));
-    yPct = Math.max(0, Math.min(100, yPct));
-    markers[dragIdx].xPct = xPct;
-    markers[dragIdx].yPct = yPct;
-    renderMarkers();
-  });
-
-  numberLayer.addEventListener('pointerup', (e) => {
-    const rect = numberLayer.getBoundingClientRect();
-    if(dragIdx !== null){
-      if(!dragMoved){
-        // click on existing marker without dragging -> delete it
-        markers.splice(dragIdx, 1);
-        renderMarkers();
-      }
-      dragIdx = null;
-      dragMoved = false;
-      return;
-    }
-    // click on empty space -> stamp the currently selected number
-    let xPct = ((e.clientX - rect.left) / rect.width) * 100;
-    let yPct = ((e.clientY - rect.top) / rect.height) * 100;
-    xPct = Math.max(0, Math.min(100, xPct));
-    yPct = Math.max(0, Math.min(100, yPct));
-    markers.push({xPct, yPct, number: activeNumber});
-    renderMarkers();
-  });
-
-  $('clearNumbersBtn').addEventListener('click', () => {
-    markers = [];
-    renderMarkers();
-  });
-
-  // ---------- Tracing lines ----------
-  function bindTrace(inputId, outId){
-    const inp = $(inputId), out = $(outId);
-    inp.addEventListener('input', () => {
-      out.textContent = inp.value || ' ';
-    });
-  }
-  bindTrace('trace1','outTrace1');
-
-  // ---------- Colour legend ----------
+  // ---------- Shared colour legend (used by both pages) ----------
   const defaultColors = [
     {number:'1', name:'green',  hex:'#4CAF50'},
     {number:'2', name:'pink',   hex:'#F48FB1'},
@@ -823,30 +781,9 @@
     {number:'9', name:'purple', hex:'#9B59B6'},
     {number:'10',name:'white',  hex:'#F5F5F0'}
   ];
-
   let colors = [...defaultColors];
-
-  function renderNumberPicker(){
-    const picker = $('numberPicker');
-    picker.innerHTML = '';
-    // if the active number no longer exists in the list, fall back to the first one
-    if(!colors.some(c => c.number === activeNumber) && colors.length){
-      activeNumber = colors[0].number;
-    }
-    colors.forEach(c => {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'num-chip' + (c.number === activeNumber ? ' active' : '');
-      chip.style.background = c.hex + '55';
-      chip.textContent = c.number || '?';
-      chip.title = c.name || '';
-      chip.addEventListener('click', () => {
-        activeNumber = c.number;
-        renderNumberPicker();
-      });
-      picker.appendChild(chip);
-    });
-  }
+  const pageRefreshers = []; // each page's number-picker refresh fn, called when colors[] changes
+  const pageBakers = []; // each page's "bake numbers into the image" fn, called right before printing
 
   function renderColorControls(){
     const list = $('colorList');
@@ -863,44 +800,45 @@
       list.appendChild(row);
     });
 
+    const refreshAll = () => { renderLegendOutput(); pageRefreshers.forEach(fn => fn()); };
+
     list.querySelectorAll('.num-input').forEach(el => {
       el.addEventListener('input', (e) => {
         colors[+e.target.dataset.idx].number = e.target.value.trim();
-        renderLegendOutput();
-        renderNumberPicker();
+        refreshAll();
       });
     });
     list.querySelectorAll('.color-picker').forEach(el => {
       el.addEventListener('input', (e) => {
         colors[+e.target.dataset.idx].hex = e.target.value;
-        renderNumberPicker();
+        pageRefreshers.forEach(fn => fn());
       });
     });
     list.querySelectorAll('.color-name').forEach(el => {
       el.addEventListener('input', (e) => {
         colors[+e.target.dataset.idx].name = e.target.value;
-        renderLegendOutput();
-        renderNumberPicker();
+        refreshAll();
       });
     });
     list.querySelectorAll('.del-btn').forEach(el => {
       el.addEventListener('click', (e) => {
         colors.splice(+e.target.dataset.idx, 1);
         renderColorControls();
-        renderLegendOutput();
-        renderNumberPicker();
+        refreshAll();
       });
     });
   }
 
   function renderLegendOutput(){
-    const out = $('legendOut');
-    out.innerHTML = '';
-    colors.forEach((c) => {
-      const item = document.createElement('div');
-      item.className = 'legend-item';
-      item.innerHTML = `<span class="num">${c.number}.</span><span>${c.name || '—'}</span>`;
-      out.appendChild(item);
+    ['legendOut1','legendOut2'].forEach(id => {
+      const out = $(id);
+      out.innerHTML = '';
+      colors.forEach((c) => {
+        const item = document.createElement('div');
+        item.className = 'legend-item';
+        item.innerHTML = `<span class="num">${c.number}.</span><span>${c.name || '—'}</span>`;
+        out.appendChild(item);
+      });
     });
   }
 
@@ -909,15 +847,261 @@
     colors.push({number: nextNumber, name:'', hex:'#999999'});
     renderColorControls();
     renderLegendOutput();
-    renderNumberPicker();
+    pageRefreshers.forEach(fn => fn());
   });
 
+  // ---------- Shared instructions + writing on/off ----------
+  $('wsInstruction').addEventListener('input', e => {
+    $('ws1Instruction').textContent = e.target.value || ' ';
+    $('ws2Instruction').textContent = e.target.value || ' ';
+  });
+
+  function applyTraceEnabled(){
+    const enabled = $('traceEnabled').checked;
+    $('ws1TraceSection').style.display = enabled ? '' : 'none';
+    $('ws2TraceSection').style.display = enabled ? '' : 'none';
+  }
+  $('traceEnabled').addEventListener('change', applyTraceEnabled);
+
+  // ---------- Per-page controller (called once per page: '1' and '2') ----------
+  function setupPage(n){
+    let markers = []; // {xPct, yPct, number}
+    let activeNumber = '1';
+    let imgMode = 'blank';
+
+    const numberLayer = $('numberLayer'+n);
+    const pictureFrame = $('pictureFrame'+n);
+    const picturePlaceholder = $('picturePlaceholder'+n);
+    const uploadBox = $('uploadBox'+n);
+    const uploadThumb = $('uploadThumb'+n);
+    const numberHint = $('numberHint'+n);
+    const numberPickerGroup = $('numberPickerGroup'+n);
+    const numberPickerEl = $('numberPicker'+n);
+    const legendOut = $('legendOut'+n);
+    const traceWordInput = $('traceWord'+n);
+    const titleOut = $('ws'+n+'Title');
+    const traceModelOut = $('ws'+n+'TraceModel');
+
+    function renderMarkers(){
+      numberLayer.innerHTML = '';
+      markers.forEach((m, i) => {
+        const el = document.createElement('div');
+        el.className = 'number-marker';
+        el.style.left = m.xPct + '%';
+        el.style.top = m.yPct + '%';
+        el.textContent = m.number;
+        el.dataset.idx = i;
+        numberLayer.appendChild(el);
+      });
+    }
+
+    function renderNumberPicker(){
+      numberPickerEl.innerHTML = '';
+      if(!colors.some(c => c.number === activeNumber) && colors.length){
+        activeNumber = colors[0].number;
+      }
+      colors.forEach(c => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'num-chip' + (c.number === activeNumber ? ' active' : '');
+        chip.style.background = c.hex + '55';
+        chip.textContent = c.number || '?';
+        chip.title = c.name || '';
+        chip.addEventListener('click', () => {
+          activeNumber = c.number;
+          renderNumberPicker();
+        });
+        numberPickerEl.appendChild(chip);
+      });
+    }
+    pageRefreshers.push(renderNumberPicker);
+
+    function bakeForPrint(){
+      const canvas = $('bakedCanvas'+n);
+      const img = pictureFrame.querySelector('img.ws-picture');
+      if(!img || !img.naturalWidth){
+        canvas.classList.remove('has-content');
+        return;
+      }
+      const w = img.naturalWidth, h = img.naturalHeight;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+
+      // numbers: small, thin, with a thin white halo so they stay readable on any background
+      const fontSize = Math.max(14, Math.round(w * 0.016));
+      const haloWidth = Math.max(2, Math.round(w * 0.003));
+      ctx.font = `600 ${fontSize}px Lexend, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      markers.forEach(m => {
+        const px = (m.xPct / 100) * w;
+        const py = (m.yPct / 100) * h;
+        ctx.lineWidth = haloWidth;
+        ctx.strokeStyle = '#ffffff';
+        ctx.strokeText(m.number, px, py);
+        ctx.fillStyle = '#4B4453';
+        ctx.fillText(m.number, px, py);
+      });
+      canvas.classList.add('has-content');
+    }
+    pageBakers.push(bakeForPrint);
+
+    function applyImgMode(){
+      legendOut.style.display = (imgMode !== 'full') ? 'flex' : 'none';
+      if(imgMode === 'preset' || imgMode === 'full'){
+        numberLayer.style.pointerEvents = 'none';
+        numberPickerGroup.style.display = 'none';
+        markers = [];
+        renderMarkers();
+        numberHint.textContent = imgMode === 'full'
+          ? 'Ảnh này đã có sẵn số và màu — app chỉ hiển thị, bảng chú thích màu được ẩn đi vì không cần dùng.'
+          : 'Ảnh này đã có số sẵn — app chỉ hiển thị, không thêm số nữa. Bạn chỉ cần khớp bảng màu bên dưới với số có trong ảnh.';
+      } else {
+        numberLayer.style.pointerEvents = 'auto';
+        numberPickerGroup.style.display = 'block';
+        numberHint.textContent = 'Chọn 1 số bên dưới rồi bấm lên ảnh để đóng dấu số đó — bấm nhiều chỗ để dùng lại cùng 1 số, không cần theo thứ tự. Bấm lại vào số trên ảnh để xoá. Kéo số để chỉnh vị trí.';
+      }
+    }
+
+    document.querySelectorAll('input[name="imgMode'+n+'"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        imgMode = e.target.value;
+        applyImgMode();
+      });
+    });
+
+    function loadImageFile(file){
+      if(!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        let img = pictureFrame.querySelector('img.ws-picture');
+        if(!img){
+          img = document.createElement('img');
+          img.className = 'ws-picture';
+          img.alt = 'worksheet picture';
+          pictureFrame.insertBefore(img, numberLayer);
+        }
+        img.onload = () => {
+          pictureFrame.style.setProperty('--img-ar', `${img.naturalWidth} / ${img.naturalHeight}`);
+          pictureFrame.classList.add('has-image');
+        };
+        img.src = ev.target.result;
+        picturePlaceholder.style.display = 'none';
+        numberLayer.style.display = 'block';
+        markers = [];
+        renderMarkers();
+
+        uploadThumb.style.display = 'flex';
+        uploadThumb.innerHTML = `<img src="${ev.target.result}"><span>${file.name || 'pasted-image'}</span>`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    $('imgUpload'+n).addEventListener('change', (e) => {
+      loadImageFile(e.target.files[0]);
+    });
+
+    ['dragenter','dragover'].forEach(evt => {
+      uploadBox.addEventListener(evt, (e) => {
+        e.preventDefault(); e.stopPropagation();
+        uploadBox.classList.add('drag-over');
+      });
+    });
+    ['dragleave','drop'].forEach(evt => {
+      uploadBox.addEventListener(evt, (e) => {
+        e.preventDefault(); e.stopPropagation();
+        uploadBox.classList.remove('drag-over');
+      });
+    });
+    uploadBox.addEventListener('drop', (e) => {
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      if(file) loadImageFile(file);
+    });
+
+    function handlePasteEvent(e){
+      // only this page's box reacts when it (or nothing specific) has focus
+      if(document.activeElement && document.activeElement !== uploadBox && document.activeElement !== document.body) return;
+      const items = (e.clipboardData || window.clipboardData).items;
+      if(!items) return;
+      for(const item of items){
+        if(item.type.startsWith('image/')){
+          loadImageFile(item.getAsFile());
+          e.preventDefault();
+          break;
+        }
+      }
+    }
+    uploadBox.addEventListener('paste', handlePasteEvent);
+    uploadBox.addEventListener('click', () => uploadBox.focus());
+
+    // Click-to-number, drag-to-move, click-to-delete
+    let dragIdx = null, dragMoved = false, dragStart = {x:0,y:0};
+
+    numberLayer.addEventListener('pointerdown', (e) => {
+      const marker = e.target.closest('.number-marker');
+      dragMoved = false;
+      dragStart = {x:e.clientX, y:e.clientY};
+      dragIdx = marker ? +marker.dataset.idx : null;
+      if(marker) e.stopPropagation();
+    });
+
+    numberLayer.addEventListener('pointermove', (e) => {
+      if(dragIdx === null) return;
+      if(Math.abs(e.clientX - dragStart.x) > 3 || Math.abs(e.clientY - dragStart.y) > 3){
+        dragMoved = true;
+      }
+      if(!dragMoved) return;
+      const rect = numberLayer.getBoundingClientRect();
+      let xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      let yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+      markers[dragIdx].xPct = xPct;
+      markers[dragIdx].yPct = yPct;
+      renderMarkers();
+    });
+
+    numberLayer.addEventListener('pointerup', (e) => {
+      const rect = numberLayer.getBoundingClientRect();
+      if(dragIdx !== null){
+        if(!dragMoved){
+          markers.splice(dragIdx, 1);
+          renderMarkers();
+        }
+        dragIdx = null;
+        dragMoved = false;
+        return;
+      }
+      let xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      let yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+      markers.push({xPct, yPct, number: activeNumber});
+      renderMarkers();
+    });
+
+    $('clearNumbersBtn'+n).addEventListener('click', () => {
+      markers = [];
+      renderMarkers();
+    });
+
+    // Word input drives both the page title and the trace model line
+    traceWordInput.addEventListener('input', () => {
+      const v = traceWordInput.value || ' ';
+      titleOut.textContent = v;
+      traceModelOut.textContent = v;
+    });
+
+    renderNumberPicker();
+  }
+
+  setupPage('1');
+  setupPage('2');
   renderColorControls();
   renderLegendOutput();
-  renderNumberPicker();
+  applyTraceEnabled();
 
-  // ---------- Print ----------
-  // ---------- Print (filename = vocab word + date) ----------
+  // ---------- Print (filename = word1_word2 + date, both pages print together) ----------
   const originalDocTitle = document.title;
 
   function todayStr(){
@@ -932,9 +1116,11 @@
   }
 
   $('printBtn').addEventListener('click', () => {
-    const vocab = firstWord($('trace1').value) || 'worksheet';
-    document.title = `${vocab}-${todayStr()}`;
+    const w1 = firstWord($('traceWord1').value);
+    const w2 = firstWord($('traceWord2').value);
+    document.title = `${w1}_${w2}-${todayStr()}`;
     document.body.classList.add('is-printing');
+    pageBakers.forEach(fn => fn());
     window.print();
   });
   window.addEventListener('afterprint', () => {
