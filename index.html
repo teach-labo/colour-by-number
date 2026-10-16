@@ -170,7 +170,7 @@
     margin-top:6px;
     line-height:1.4;
   }
-  input[type="text"], textarea{
+  input[type="text"], textarea, select{
     width:100%;
     padding:10px 12px;
     border-radius:12px;
@@ -184,7 +184,7 @@
     transition: border-color .15s ease, box-shadow .15s ease;
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
   }
-  input[type="text"]:focus, textarea:focus{
+  input[type="text"]:focus, textarea:focus, select:focus{
     border-color: var(--lavender);
     box-shadow: 0 0 0 3px var(--lavender-light);
   }
@@ -595,6 +595,10 @@
         <input type="text" id="traceWord1" value="apple  apple  apple">
       </div>
       <div class="field-group">
+        <label for="lineCount1">Số dòng viết (tăng nếu ảnh nhỏ, trang còn trống)</label>
+        <select id="lineCount1"><option value="1">1 dòng</option><option value="2">2 dòng</option><option value="3" selected>3 dòng</option><option value="4">4 dòng</option><option value="5">5 dòng</option><option value="6">6 dòng</option><option value="7">7 dòng</option><option value="8">8 dòng</option><option value="9">9 dòng</option><option value="10">10 dòng</option><option value="11">11 dòng</option><option value="12">12 dòng</option><option value="13">13 dòng</option><option value="14">14 dòng</option><option value="15">15 dòng</option></select>
+      </div>
+      <div class="field-group">
         <label>Loại ảnh</label>
         <div class="mode-toggle">
           <label class="mode-option">
@@ -642,6 +646,10 @@
       <div class="field-group">
         <label>Từ / cụm từ tập viết (cũng là tiêu đề trang)</label>
         <input type="text" id="traceWord2" value="banana  banana  banana">
+      </div>
+      <div class="field-group">
+        <label for="lineCount2">Số dòng viết (tăng nếu ảnh nhỏ, trang còn trống)</label>
+        <select id="lineCount2"><option value="1">1 dòng</option><option value="2">2 dòng</option><option value="3" selected>3 dòng</option><option value="4">4 dòng</option><option value="5">5 dòng</option><option value="6">6 dòng</option><option value="7">7 dòng</option><option value="8">8 dòng</option><option value="9">9 dòng</option><option value="10">10 dòng</option><option value="11">11 dòng</option><option value="12">12 dòng</option><option value="13">13 dòng</option><option value="14">14 dòng</option><option value="15">15 dòng</option></select>
       </div>
       <div class="field-group">
         <label>Loại ảnh</label>
@@ -721,9 +729,7 @@
           <div class="trace-row">
             <div class="trace-label">Copy the word</div>
             <div class="trace-line" id="ws1TraceModel">apple  apple  apple</div>
-            <div class="trace-line blank-line">&nbsp;</div>
-            <div class="trace-line blank-line">&nbsp;</div>
-            <div class="trace-line blank-line">&nbsp;</div>
+            <div id="ws1BlankLines"></div>
           </div>
         </div>
 
@@ -749,9 +755,7 @@
           <div class="trace-row">
             <div class="trace-label">Copy the word</div>
             <div class="trace-line" id="ws2TraceModel">banana  banana  banana</div>
-            <div class="trace-line blank-line">&nbsp;</div>
-            <div class="trace-line blank-line">&nbsp;</div>
-            <div class="trace-line blank-line">&nbsp;</div>
+            <div id="ws2BlankLines"></div>
           </div>
         </div>
 
@@ -894,6 +898,21 @@
     const traceWordInput = $('traceWord'+n);
     const titleOut = $('ws'+n+'Title');
     const traceModelOut = $('ws'+n+'TraceModel');
+
+    const blankLinesEl = $('ws'+n+'BlankLines');
+    const lineCountSel = $('lineCount'+n);
+    function renderLines(){
+      blankLinesEl.innerHTML = '';
+      const count = parseInt(lineCountSel.value, 10) || 3;
+      for(let i = 0; i < count; i++){
+        const d = document.createElement('div');
+        d.className = 'trace-line blank-line';
+        d.innerHTML = '&nbsp;';
+        blankLinesEl.appendChild(d);
+      }
+    }
+    lineCountSel.addEventListener('change', renderLines);
+    renderLines();
 
     function renderMarkers(){
       numberLayer.innerHTML = '';
